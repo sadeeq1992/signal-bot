@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRO MAX BOT V7.2 - FUTURES + SPOT CLEAR</title>
+<title>PRO MAX BOT V7.3 - LIVE CHART</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#05080f;color:#fff;padding:10px;padding-bottom:40px}
@@ -11,6 +11,8 @@ body{background:#05080f;color:#fff;padding:10px;padding-bottom:40px}
 .top h1{font-size:23px}
 .top p{font-size:12px;font-weight:700;margin-top:6px}
 .top small{display:inline-block;background:#000;color:#00ff88;padding:5px 12px;border-radius:20px;font-size:11px;margin-top:8px}
+.live-dot{display:inline-block;width:9px;height:9px;background:#00ff88;border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0.2}100%{opacity:1}}
 .global{margin:10px 0;padding:13px;border-radius:13px;text-align:center;font-weight:900;font-size:13px;line-height:1.4}
 .safe{background:#002d18;color:#00ff88;border:1px solid #00ff88}
 .danger{background:#2d0008;color:#ff4d6d;border:1px solid #ff4d6d}
@@ -37,7 +39,8 @@ select{flex:1;min-width:140px;padding:12px;border-radius:13px;background:#121a2e
 .coin{font-weight:900;font-size:17px}
 .badge{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:900}
 .b-high{background:#00ff88;color:#000}.b-mid{background:#ffaa00;color:#000}.b-low{background:#333;color:#aaa}
-.price{font-size:23px;font-weight:900;margin-top:9px}
+.price{font-size:23px;font-weight:900;margin-top:9px;transition:color 0.3s}
+.price.up{color:#00ff88}.price.down{color:#ff4d6d}
 canvas{width:100%;height:52px;background:#0a0f1f;border-radius:11px;margin-top:10px}
 .detail{margin-top:10px;background:#0a0f1f;padding:11px;border-radius:11px;font-size:12px;line-height:1.9}
 .detail .row{display:flex;justify-content:space-between}
@@ -66,12 +69,12 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="top"><h1>🚀 PRO MAX BOT - V7.2</h1><p>FUTURES + SPOT CLEAR | START + END TIME | 10 COINS</p><small id="clock">Loading...</small></div>
+<div class="top"><h1>🚀 PRO MAX BOT - V7.3</h1><p><span class="live-dot"></span> LIVE CHART | FUTURES + SPOT CLEAR | START + END TIME</p><small id="clock">Loading...</small></div>
 <div id="globalAlert" class="global safe">● Checking...</div>
 <div class="market">
 <div><b id="mBtc">--</b><span>BTC Dominance + Move</span></div>
 <div><b id="mTime">--</b><span>Pakistan Time - Liquidity</span></div>
-<div><b id="mSpeed">--</b><span>Scan Speed</span></div>
+<div><b id="mSpeed">--</b><span>Live Price - Har 5 Sec</span></div>
 </div>
 <div class="kpi">
 <div><b id="kTotal">0</b><span>Total Signals</span></div>
@@ -88,22 +91,22 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238;white-space:nowrap}
 <select id="minConf"><option value="85">Min: 85% STRONG ONLY</option><option value="80">Min: 80% MEDIUM+</option><option value="75">Min: 75% ALL</option></select>
 <select id="mode"><option value="both">Mode: LONG + SHORT</option><option value="long">Only LONG</option><option value="short">Only SHORT</option></select>
 </div>
-<div id="grid" class="grid"><p style="text-align:center;padding:30px;grid-column:1/-1">⏳ V7.2 Loading...</p></div>
+<div id="grid" class="grid"><p style="text-align:center;padding:30px;grid-column:1/-1">⏳ V7.3 Live Loading...</p></div>
 <div class="hist"><h3>📜 Signal History - Start + End + Type</h3><table><thead><tr><th>Coin</th><th>Type</th><th>Market</th><th>Lev</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Status</th></tr></thead><tbody id="histBody"></tbody></table></div>
-<div class="note"><b>🔥 FUTURE vs SPOT - Aasan Pehchan:</b><br>
-<b>FUTURES SIGNAL =</b> Leverage ke saath, LONG + SHORT dono. Ye wala Future me lagana hai.<br>
-<b>SPOT me bhi chalega =</b> Sirf LONG wala. Spot me Leverage ignore kar do, bina leverage ke lo.<br>
-<b>SPOT me NAHI chalega =</b> SHORT wala. Spot me SHORT hota hi nahi, is liye sirf Future me lo.<br>
-<b>Signal Time = Trade Time =</b> Signal aate hi trade lo to dono ik honge.
+<div class="note"><b>📈 LIVE CHART KAISE KAAM KAREGA:</b><br>
+<b>Pehle:</b> Chart 60 sec me ek baar update hota tha, is liye ruka hua lagta tha.<br>
+<b>Ab V7.3:</b> Price har 5 sec me Binance se aayega, Chart live hilta hua dikhega, Price Green/Red flash karega.<br>
+<b>Signal:</b> Abhi bhi 60 sec me full scan hoga, taake galat signal na aaye. Sirf Chart + Price Live hai.
 </div>
 
 <script>
 const COINS=["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","LTCUSDT","BNBUSDT","ADAUSDT","AVAXUSDT","LINKUSDT"];
 const NAMES={BTCUSDT:"BTC",ETHUSDT:"ETH",SOLUSDT:"SOL",XRPUSDT:"XRP",DOGEUSDT:"DOGE",LTCUSDT:"LTC",BNBUSDT:"BNB",ADAUSDT:"ADA",AVAXUSDT:"AVAX",LINKUSDT:"LINK"};
-let history=JSON.parse(localStorage.getItem("v72_hist")||"[]");
+let history=JSON.parse(localStorage.getItem("v73_hist")||"[]");
+let livePrices={}; let chartData={}; let lastResults=[];
 let soundOn=true;
 function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").innerText=soundOn?"🔔 Sound: ON":"🔕 Sound: OFF";}
-function clearHist(){if(confirm("History delete kar dun?")){history=[];localStorage.setItem("v72_hist","[]");renderHist();updateKPI();}}
+function clearHist(){if(confirm("History delete kar dun?")){history=[];localStorage.setItem("v73_hist","[]");renderHist();updateKPI();}}
 function beep(){if(!soundOn)return;try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}}
 function fmt(t){return new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
 function durCalc(s,e){let d=Math.floor((e-s)/60000); if(d<1) return Math.floor((e-s)/1000)+" sec"; return d+" min";}
@@ -111,6 +114,35 @@ function rsiCalc(c,p=14){let g=0,l=0;for(let i=1;i<=p;i++){let d=c[i]-c[i-1];if(
 function emaCalc(c,p){let k=2/(p+1),e=c[0];for(let i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e;}
 async function getK(s,tf){let r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${s}&interval=${tf}&limit=80`);return await r.json();}
 function drawChart(id,closes){let cv=document.getElementById(id);if(!cv)return;let ctx=cv.getContext("2d");let w=cv.width=300,h=cv.height=52;ctx.clearRect(0,0,w,h);let min=Math.min(...closes),max=Math.max(...closes);let up=closes[closes.length-1]>=closes[0];ctx.strokeStyle=up?"#00ff88":"#ff4d6d";ctx.lineWidth=2;ctx.beginPath();closes.forEach((p,i)=>{let x=i/(closes.length-1)*w;let y=h-((p-min)/(max-min||1))*h;if(i==0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();}
+// LIVE PRICE - Har 5 sec
+async function updateLivePrices(){
+ try{
+  let r=await fetch(`https://api.binance.com/api/v3/ticker/price?symbols=${encodeURIComponent(JSON.stringify(COINS))}`);
+  let data=await r.json();
+  data.forEach(d=>{
+    let old=livePrices[d.symbol];
+    let np=parseFloat(d.price);
+    livePrices[d.symbol]=np;
+    // Chart data me naya point add karo - LIVE
+    if(chartData[d.symbol]){
+      chartData[d.symbol].push(np);
+      if(chartData[d.symbol].length>50) chartData[d.symbol].shift();
+    }
+    // Price element live update
+    let el=document.getElementById("price-"+d.symbol);
+    if(el){
+      el.innerText="$"+np.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4});
+      el.className="price "+(old!==undefined?(np>old?"up":np<old?"down":""):"");
+      setTimeout(()=>{el.className="price";},600);
+    }
+    // Chart live redraw
+    let idx=COINS.indexOf(d.symbol);
+    if(chartData[d.symbol]) drawChart("chart"+idx, chartData[d.symbol]);
+  });
+  document.getElementById("mSpeed").innerText=`● LIVE ${new Date().toLocaleTimeString()} | Har 5 Sec Update`;
+  document.getElementById("mSpeed").style.color="#00ff88";
+ }catch(e){}
+}
 async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
  try{
   let [k15,k1h]=await Promise.all([getK(sym,"15m"),getK(sym,"1h")]);
@@ -146,7 +178,6 @@ async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
   }
   let lev=score>=90?"10x":score>=85?"5x":score>=75?"3x":"-";
   let entry=price,sl=type==="LONG"?price*0.992:price*1.008,tp=type==="LONG"?price*1.016:price*0.984;
-  // FUTURE / SPOT logic
   let market="FUTURES";
   let spotMsg = type==="LONG" ? "✅ SPOT me bhi le sakte ho - Leverage ignore karo" : type==="SHORT" ? "❌ SPOT me NAHI - SHORT sirf FUTURE me" : "";
   return{sym,name:NAMES[sym],price,chg,r15:r15.toFixed(1),r1h:r1h.toFixed(1),trend:trendUp?"UP ✅":trendDown?"DOWN 🔻":"SIDEWAYS ➖",vol:volStrong?"STRONG ✅":"WEAK ❌",macd:macd.toFixed(4),score,type,label,cls,reasons,lev,entry,sl,tp,closes:c15.slice(-40),market,spotMsg};
@@ -167,8 +198,10 @@ async function scanAll(){
  let alertEl=document.getElementById("globalAlert");
  if(volatile){alertEl.className="global danger";alertEl.innerText=`⚠️ NEWS / VOLATILE - BTC ${btcMove.toFixed(2)}% hila hai, Wait Karo`;}
  else if(timeLow){alertEl.className="global warn";alertEl.innerText="🌙 LOW LIQUIDITY (2-5 AM PK) - Leverage kam rakho";}
- else{alertEl.className="global safe";alertEl.innerText=`● MARKET SAFE - V7.2 Active | BTC ${btcMove.toFixed(2)}% | 10 Coins Scanning`;}
+ else{alertEl.className="global safe";alertEl.innerText=`● MARKET SAFE - V7.3 Live Active | BTC ${btcMove.toFixed(2)}% | 10 Coins Scanning`;}
  let results=(await Promise.all(COINS.map(s=>analyzeOne(s,btcMove,btcDown,timeLow,volatile)))).filter(Boolean);
+ lastResults=results;
+ results.forEach(r=>{ chartData[r.sym]=[...r.closes]; livePrices[r.sym]=r.price; });
  results.forEach(r=>{
   if(r.type!=="WAIT"){
    let ex=history.find(h=>h.sym===r.sym&&h.status==="PENDING");
@@ -198,9 +231,8 @@ async function scanAll(){
   }return h;
  });
  if(history.length>60)history=history.slice(0,60);
- localStorage.setItem("v72_hist",JSON.stringify(history));
+ localStorage.setItem("v73_hist",JSON.stringify(history));
  render(results);renderHist();updateKPI();
- document.getElementById("mSpeed").innerText=`⚡ Scan: ${((Date.now()-start)/1000).toFixed(1)}s | Last: ${new Date().toLocaleTimeString()}`;
 }
 function render(res){
  let h="";
@@ -220,8 +252,8 @@ function render(res){
     typeHtml=`<div class="type-box fut">🔥 FUTURES SIGNAL - ${r.type} ${r.lev}</div><div class="type-box ${r.type==="LONG"?"spot-ok":"spot-no"}">${r.spotMsg}</div>`;
   }
   h+=`<div class="card ${r.type==="LONG"?"long":r.type==="SHORT"?"short":""}"><div class="head"><span class="coin">${r.name}/USDT</span><span class="badge ${badgeCls}">${r.score}%</span></div>
-  <div class="price">$${r.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4})}</div>
-  <div style="font-size:12px;color:${r.chg>=0?"#00ff88":"#ff4d6d"}">${r.chg>=0?"▲":"▼"} ${r.chg.toFixed(2)}% (1H)</div>
+  <div class="price" id="price-${r.sym}">$${r.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4})}</div>
+  <div style="font-size:11px;color:#00ff88"><span class="live-dot"></span> LIVE CHART - Har 5 Sec Update | ${r.chg>=0?"▲":"▼"} ${r.chg.toFixed(2)}% (1H)</div>
   <canvas id="chart${i}"></canvas>
   <div class="detail"><div class="row"><span>RSI 15m / 1H</span><b>${r.r15} / ${r.r1h}</b></div><div class="row"><span>Trend</span><b>${r.trend}</b></div><div class="row"><span>Volume</span><b>${r.vol}</b></div><div class="row"><span>Filters</span><b>${r.reasons.join(", ")||"None"}</b></div></div>
   <div class="bar"><div class="fill" style="width:${r.score}%"></div></div>
@@ -248,7 +280,9 @@ function updateKPI(){
  document.getElementById("kAcc").innerText=t?Math.round(w/t*100)+"%":"0%";
 }
 setInterval(()=>{document.getElementById("clock").innerText=new Date().toLocaleString();},1000);
-renderHist();updateKPI();scanAll();setInterval(scanAll,60000);
+renderHist();updateKPI();scanAll();
+setInterval(scanAll,60000);
+setInterval(updateLivePrices,5000); // LIVE - Har 5 sec
 </script>
 </body>
 </html>
