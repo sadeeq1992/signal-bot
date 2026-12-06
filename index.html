@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRO MAX BOT V7.6 - FILTER ON/OFF</title>
+<title>PRO MAX BOT V7.7 - NO MISMATCH BLOCK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#05080f;color:#fff;padding:10px;padding-bottom:40px}
@@ -95,7 +95,7 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="top"><h1>🚀 PRO MAX BOT - V7.6</h1><p><span class="live-dot"></span> 10 FILTER | ON/OFF CHECKBOX | SIGNAL 50%+ | NO LIMIT</p><small id="clock">Loading...</small></div>
+<div class="top"><h1>🚀 PRO MAX BOT - V7.7</h1><p><span class="live-dot"></span> 10 FILTER | ON/OFF | SIGNAL 50%+ | NO MISMATCH BLOCK | NO LIMIT</p><small id="clock">Loading...</small></div>
 <div id="topSignal" class="top-signal wait">⏳ ABHI: WAIT KARO<small>Scan ho raha hai...</small></div>
 <div class="dash-live">
 <div><b id="dashBtc">--</b><span>BTC Price - LIVE</span></div>
@@ -103,15 +103,13 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238;white-space:nowrap}
 <div><b id="dashWinRate" style="color:#00ff88">--</b><span>Win Rate - Live</span></div>
 </div>
 <div id="globalAlert" class="global safe">● Checking...</div>
-
-<!-- FILTER ON / OFF BOX -->
 <div class="filter-box">
 <h3>✅ FILTER ON / OFF - Tick Hatao To Filter Band Ho Jayega</h3>
 <div class="filter-grid">
 <label class="filter-item" id="lbl-f-rsi"><input type="checkbox" id="f-rsi" checked onchange="onFilterChange(this)"> <span>1. RSI Filter <small>Overbought / Oversold - +20 Score</small></span></label>
 <label class="filter-item" id="lbl-f-trend"><input type="checkbox" id="f-trend" checked onchange="onFilterChange(this)"> <span>2. EMA Trend Filter <small>Trend UP / DOWN - +30 Score</small></span></label>
 <label class="filter-item" id="lbl-f-vol"><input type="checkbox" id="f-vol" checked onchange="onFilterChange(this)"> <span>3. Volume Filter <small>Volume Strong - +20 Score</small></span></label>
-<label class="filter-item" id="lbl-f-macd"><input type="checkbox" id="f-macd" checked onchange="onFilterChange(this)"> <span>4. MACD Filter <small>MACD Bull / Bear - +15 Score</small></span></label>
+<label class="filter-item" id="lbl-f-macd"><input type="checkbox" id="f-macd" checked onchange="onFilterChange(this)"> <span>4. MACD Filter <small>Sirf Score - Signal nahi rokega - +15</small></span></label>
 <label class="filter-item" id="lbl-f-agree"><input type="checkbox" id="f-agree" checked onchange="onFilterChange(this)"> <span>5. 15m + 1H Agree <small>Dono Timeframe Agree - +10 Score</small></span></label>
 <label class="filter-item" id="lbl-f-btc"><input type="checkbox" id="f-btc" checked onchange="onFilterChange(this)"> <span>6. BTC Filter <small>BTC Down ho to Alt ko -15</small></span></label>
 <label class="filter-item" id="lbl-f-time"><input type="checkbox" id="f-time" checked onchange="onFilterChange(this)"> <span>7. Time / Liquidity <small>Raat 2-5 AM pe -5 Score</small></span></label>
@@ -123,9 +121,8 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238;white-space:nowrap}
 <button class="btn-all-on" onclick="allFilters(true)">✅ SAB ON KARO</button>
 <button class="btn-all-off" onclick="allFilters(false)">❌ SAB OFF KARO</button>
 </div>
-<p style="font-size:11px;color:#aaa;margin-top:8px;line-height:1.6">Example: Agar tujhe MACD pasand nahi, to uska tick hata de - ab MACD score me count nahi hoga. Filter band karne ke baad <b>SCAN ALL</b> dabana.</p>
+<p style="font-size:11px;color:#aaa;margin-top:8px;line-height:1.6">V7.7 Fix: Ab <b>Trend/MACD Mismatch</b> signal nahi rokega. Score 50%+ hai to signal aayega.</p>
 </div>
-
 <div class="market">
 <div><b id="mBtc">--</b><span>BTC Dominance + Move</span></div>
 <div><b id="mTime">--</b><span>Pakistan Time - Liquidity</span></div>
@@ -146,99 +143,37 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238;white-space:nowrap}
 <select id="minConf"><option value="50" selected>Min: 50% ALL - 50% se Signal</option><option value="60">Min: 60% MEDIUM+</option><option value="65">Min: 65% STRONG</option><option value="80">Min: 80% STRONG ONLY</option><option value="75">Min: 75% ALL</option></select>
 <select id="mode"><option value="both">Mode: LONG + SHORT</option><option value="long">Only LONG</option><option value="short">Only SHORT</option></select>
 </div>
-<div id="grid" class="grid"><p style="text-align:center;padding:30px;grid-column:1/-1">⏳ V7.6 Live Loading...</p></div>
+<div id="grid" class="grid"><p style="text-align:center;padding:30px;grid-column:1/-1">⏳ V7.7 Live Loading...</p></div>
 <div class="hist"><h3>📜 Signal History - Start + End + Type</h3><table><thead><tr><th>Coin</th><th>Type</th><th>Market</th><th>Lev</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Status</th></tr></thead><tbody id="histBody"></tbody></table></div>
-<div class="note"><b>📈 V7.6:</b><br>
-<b>Filter ON/OFF:</b> Upar wale box me jo filter OFF hai, wo score me count nahi hoga. Teri setting save ho jati hai, page reload pe bhi wahi rahegi.<br>
-<b>Risk / Volatile:</b> Dono sirf INFO / WARNING hain, signal kabhi nahi rokengay.<br>
-<b>Signal:</b> <b>50% se</b> signal aayega. <b>Levels:</b> 🟢 85%+ STRONG | 🟡 70%+ MEDIUM | 🟠 50%+ WEAK | ❌ 50% se neeche = NO SIGNAL
+<div class="note"><b>📈 V7.7 FIX:</b><br>
+<b>Mismatch Block Hata Diya:</b> Pehle Trend UP tha aur MACD thora neeche to bot WAIT kar deta tha. Ab aisa nahi hoga.<br>
+<b>Ab Signal Kaise Aayega:</b> Score 50%+ hai + Trend UP = LONG, Trend DOWN = SHORT. MACD sirf score ke liye hai.<br>
+<b>Risk / Volatile:</b> Dono sirf INFO / WARNING hain, signal kabhi nahi rokengay.
 </div>
-
 <script>
 const COINS=["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","LTCUSDT","BNBUSDT","ADAUSDT","AVAXUSDT","LINKUSDT"];
 const NAMES={BTCUSDT:"BTC",ETHUSDT:"ETH",SOLUSDT:"SOL",XRPUSDT:"XRP",DOGEUSDT:"DOGE",LTCUSDT:"LTC",BNBUSDT:"BNB",ADAUSDT:"ADA",AVAXUSDT:"AVAX",LINKUSDT:"LINK"};
-let history=JSON.parse(localStorage.getItem("v76_hist")||localStorage.getItem("v75_hist")||"[]");
+let history=JSON.parse(localStorage.getItem("v77_hist")||localStorage.getItem("v76_hist")||"[]");
 let livePrices={}; let chartData={}; let lastResults=[];
 let soundOn=true;
-// --- FILTER ON/OFF LOGIC ---
 function isOn(id){let el=document.getElementById(id); return el ? el.checked : true;}
-function onFilterChange(cb){
-  let lbl=document.getElementById("lbl-"+cb.id);
-  if(lbl) lbl.classList.toggle("off", !cb.checked);
-  saveFilters();
-}
-function saveFilters(){
-  let s={};
-  ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{ s[id]=isOn(id); });
-  localStorage.setItem("v76_filters", JSON.stringify(s));
-}
-function loadFilters(){
-  try{
-    let s=JSON.parse(localStorage.getItem("v76_filters")||"{}");
-    ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{
-      if(s.hasOwnProperty(id)){ document.getElementById(id).checked=s[id]; }
-      let lbl=document.getElementById("lbl-"+id);
-      if(lbl) lbl.classList.toggle("off", !document.getElementById(id).checked);
-    });
-  }catch(e){}
-}
-function allFilters(val){
-  ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{
-    document.getElementById(id).checked=val;
-    let lbl=document.getElementById("lbl-"+id);
-    if(lbl) lbl.classList.toggle("off", !val);
-  });
-  saveFilters();
-  scanAll();
-}
+function onFilterChange(cb){let lbl=document.getElementById("lbl-"+cb.id); if(lbl) lbl.classList.toggle("off", !cb.checked); saveFilters();}
+function saveFilters(){let s={}; ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{ s[id]=isOn(id); }); localStorage.setItem("v77_filters", JSON.stringify(s));}
+function loadFilters(){try{let s=JSON.parse(localStorage.getItem("v77_filters")||localStorage.getItem("v76_filters")||"{}"); ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{ if(s.hasOwnProperty(id)){ document.getElementById(id).checked=s[id]; } let lbl=document.getElementById("lbl-"+id); if(lbl) lbl.classList.toggle("off", !document.getElementById(id).checked); });}catch(e){}}
+function allFilters(val){["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{ document.getElementById(id).checked=val; let lbl=document.getElementById("lbl-"+id); if(lbl) lbl.classList.toggle("off", !val); }); saveFilters(); scanAll();}
 function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").innerText=soundOn?"🔔 Sound: ON":"🔕 Sound: OFF";}
-function clearHist(){if(confirm("History delete kar dun?")){history=[];localStorage.setItem("v76_hist","[]");renderHist();updateKPI();}}
+function clearHist(){if(confirm("History delete kar dun?")){history=[];localStorage.setItem("v77_hist","[]");renderHist();updateKPI();}}
 function beep(){if(!soundOn)return;try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}}
 function fmt(t){return new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
 function durCalc(s,e){let d=Math.floor((e-s)/60000); if(d<1) return Math.floor((e-s)/1000)+" sec"; return d+" min";}
-function levelLabel(score){
-  if(score>=85) return "85%+ STRONG 🟢";
-  if(score>=70) return "70%+ MEDIUM 🟡";
-  if(score>=50) return "50%+ WEAK 🟠";
-  return "50% se neeche - NO SIGNAL ❌";
-}
-function todayLossCount(){
-  let today=new Date().toDateString();
-  return history.filter(h=>h.status==="LOSS" && new Date(h.startTime).toDateString()===today).length;
-}
-function updateTopSignal(results,btcPrice,btcMove){
-  let el=document.getElementById("topSignal");
-  let dashBtc=document.getElementById("dashBtc");
-  let dashTrend=document.getElementById("dashTrend");
-  if(dashBtc) dashBtc.innerText="$"+Math.round(btcPrice).toLocaleString();
-  if(dashTrend){ dashTrend.innerText=btcMove>=0?"📈 UP":"📉 DOWN"; dashTrend.style.color=btcMove>=0?"#00ff88":"#ff4d6d"; }
-  let active=results.filter(r=>r.type!=="WAIT").sort((a,b)=>b.score-a.score)[0];
-  if(!active){ el.className="top-signal wait"; el.innerHTML=`⏳ ABHI: WAIT KARO<small>Koi 50%+ signal nahi hai - galat entry mat lo</small>`; return; }
-  if(active.type==="LONG"){ el.className="top-signal buy"; el.innerHTML=`🟢 ABHI: BUY LO - ${active.name} ${active.score}% - ${active.levelTxt}<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Support $${active.support.toFixed(2)}</small>`; }
-  else { el.className="top-signal sell"; el.innerHTML=`🔴 ABHI: SELL LO - ${active.name} ${active.score}% - ${active.levelTxt}<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Resistance $${active.resistance.toFixed(2)}</small>`; }
-}
+function levelLabel(score){ if(score>=85) return "85%+ STRONG 🟢"; if(score>=70) return "70%+ MEDIUM 🟡"; if(score>=50) return "50%+ WEAK 🟠"; return "50% se neeche - NO SIGNAL ❌"; }
+function todayLossCount(){let today=new Date().toDateString(); return history.filter(h=>h.status==="LOSS" && new Date(h.startTime).toDateString()===today).length;}
+function updateTopSignal(results,btcPrice,btcMove){let el=document.getElementById("topSignal"); let dashBtc=document.getElementById("dashBtc"); let dashTrend=document.getElementById("dashTrend"); if(dashBtc) dashBtc.innerText="$"+Math.round(btcPrice).toLocaleString(); if(dashTrend){ dashTrend.innerText=btcMove>=0?"📈 UP":"📉 DOWN"; dashTrend.style.color=btcMove>=0?"#00ff88":"#ff4d6d"; } let active=results.filter(r=>r.type!=="WAIT").sort((a,b)=>b.score-a.score)[0]; if(!active){ el.className="top-signal wait"; el.innerHTML=`⏳ ABHI: WAIT KARO<small>Koi 50%+ signal nahi hai - galat entry mat lo</small>`; return; } if(active.type==="LONG"){ el.className="top-signal buy"; el.innerHTML=`🟢 ABHI: BUY LO - ${active.name} ${active.score}% - ${active.levelTxt}<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Support $${active.support.toFixed(2)}</small>`; } else { el.className="top-signal sell"; el.innerHTML=`🔴 ABHI: SELL LO - ${active.name} ${active.score}% - ${active.levelTxt}<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Resistance $${active.resistance.toFixed(2)}</small>`; } }
 function rsiCalc(c,p=14){let g=0,l=0;for(let i=1;i<=p;i++){let d=c[i]-c[i-1];if(d>=0)g+=d;else l-=d;}let ag=g/p,al=l/p;for(let i=p+1;i<c.length;i++){let d=c[i]-c[i-1];if(d>=0){ag=(ag*(p-1)+d)/p;al=(al*(p-1))/p;}else{ag=(ag*(p-1))/p;al=(al*(p-1)-d)/p;}}if(al==0)return 100;return 100-(100/(1+ag/al));}
 function emaCalc(c,p){let k=2/(p+1),e=c[0];for(let i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e;}
 async function getK(s,tf){let r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${s}&interval=${tf}&limit=80`);return await r.json();}
 function drawChart(id,closes){let cv=document.getElementById(id);if(!cv)return;let ctx=cv.getContext("2d");let w=cv.width=300,h=cv.height=52;ctx.clearRect(0,0,w,h);let min=Math.min(...closes),max=Math.max(...closes);let up=closes[closes.length-1]>=closes[0];ctx.strokeStyle=up?"#00ff88":"#ff4d6d";ctx.lineWidth=2;ctx.beginPath();closes.forEach((p,i)=>{let x=i/(closes.length-1)*w;let y=h-((p-min)/(max-min||1))*h;if(i==0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();}
-async function updateLivePrices(){
- try{
-  let r=await fetch(`https://api.binance.com/api/v3/ticker/price?symbols=${encodeURIComponent(JSON.stringify(COINS))}`);
-  let data=await r.json();
-  data.forEach(d=>{
-    let old=livePrices[d.symbol];
-    let np=parseFloat(d.price);
-    livePrices[d.symbol]=np;
-    if(chartData[d.symbol]){ chartData[d.symbol].push(np); if(chartData[d.symbol].length>50) chartData[d.symbol].shift(); }
-    let el=document.getElementById("price-"+d.symbol);
-    if(el){ el.innerText="$"+np.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4}); el.className="price "+(old!==undefined?(np>old?"up":np<old?"down":""):""); setTimeout(()=>{el.className="price";},600); }
-    let idx=COINS.indexOf(d.symbol);
-    if(chartData[d.symbol]) drawChart("chart"+idx, chartData[d.symbol]);
-  });
-  document.getElementById("mSpeed").innerText=`● LIVE ${new Date().toLocaleTimeString()} | Har 5 Sec Update`;
-  document.getElementById("mSpeed").style.color="#00ff88";
- }catch(e){}
-}
+async function updateLivePrices(){ try{ let r=await fetch(`https://api.binance.com/api/v3/ticker/price?symbols=${encodeURIComponent(JSON.stringify(COINS))}`); let data=await r.json(); data.forEach(d=>{ let old=livePrices[d.symbol]; let np=parseFloat(d.price); livePrices[d.symbol]=np; if(chartData[d.symbol]){ chartData[d.symbol].push(np); if(chartData[d.symbol].length>50) chartData[d.symbol].shift(); } let el=document.getElementById("price-"+d.symbol); if(el){ el.innerText="$"+np.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4}); el.className="price "+(old!==undefined?(np>old?"up":np<old?"down":""):""); setTimeout(()=>{el.className="price";},600); } let idx=COINS.indexOf(d.symbol); if(chartData[d.symbol]) drawChart("chart"+idx, chartData[d.symbol]); }); document.getElementById("mSpeed").innerText=`● LIVE ${new Date().toLocaleTimeString()} | Har 5 Sec Update`; document.getElementById("mSpeed").style.color="#00ff88"; }catch(e){} }
 async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
  try{
   let [k15,k1h]=await Promise.all([getK(sym,"15m"),getK(sym,"1h")]);
@@ -256,65 +191,30 @@ async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
   let nearResistance=Math.abs(price-resistance)/resistance*100 < 1.0;
   let srTxt=nearSupport?`Support $${support.toFixed(2)} ke paas ✅` : nearResistance?`Resistance $${resistance.toFixed(2)} ke paas ✅` : `Support $${support.toFixed(2)} / Resist $${resistance.toFixed(2)}`;
   let score=0,reasons=[],offReasons=[];
-  // 1. RSI - CHECKBOX
-  if(isOn("f-rsi")){
-    if(r15<35){score+=20;reasons.push("RSI Oversold");}
-    if(r15>65){score+=20;reasons.push("RSI Overbought");}
-  } else offReasons.push("RSI OFF");
-  // 2. TREND - CHECKBOX
-  if(isOn("f-trend")){
-    if(trendUp){score+=30;reasons.push("Trend UP");}
-    if(trendDown){score+=30;reasons.push("Trend DOWN");}
-  } else offReasons.push("Trend OFF");
-  // 3. VOLUME - CHECKBOX
-  if(isOn("f-vol")){
-    if(volStrong){score+=20;reasons.push("Vol Strong");}
-  } else offReasons.push("Vol OFF");
-  // 4. MACD - CHECKBOX
-  if(isOn("f-macd")){
-    if(macd>0&&trendUp){score+=15;reasons.push("MACD Bull");}
-    if(macd<0&&trendDown){score+=15;reasons.push("MACD Bear");}
-  } else offReasons.push("MACD OFF");
-  // 5. 15m+1H AGREE - CHECKBOX
-  if(isOn("f-agree")){
-    if((r15<45&&r1h<55)||(r15>55&&r1h>45)){score+=10;reasons.push("15m+1H Agree");}
-  } else offReasons.push("Agree OFF");
-  // 9. SUPPORT / RESISTANCE - CHECKBOX
-  if(isOn("f-sr")){
-    if(nearSupport && trendUp){score+=15;reasons.push("Near Support + UP");}
-    if(nearResistance && trendDown){score+=15;reasons.push("Near Resistance + DOWN");}
-    if((nearSupport || nearResistance) && !reasons.includes("Near Support + UP") && !reasons.includes("Near Resistance + DOWN")){ score+=5; reasons.push("Near S/R Level"); }
-  } else offReasons.push("S/R OFF");
-  // 6. BTC FILTER - CHECKBOX
-  if(isOn("f-btc")){
-    let isAlt=!["BTCUSDT","ETHUSDT"].includes(sym);
-    if(isAlt&&btcDown&&trendUp){score-=15;reasons.push("BTC Down - Alt Risk");}
-  } else offReasons.push("BTC Filter OFF");
-  // 7. TIME FILTER - CHECKBOX
-  if(isOn("f-time")){
-    if(timeLow)score-=5;
-  } else offReasons.push("Time Filter OFF");
-  // 8. NEWS / VOLATILE - CHECKBOX - SIRF WARNING, SIGNAL NAHI ROKEGA
-  if(isOn("f-news")){
-    if(volatile){reasons.push("⚠️ Volatile Hai");}
-  } else offReasons.push("News Filter OFF");
-  if(score>98)score=98;
-  if(score<0)score=0;
+  if(isOn("f-rsi")){ if(r15<35){score+=20;reasons.push("RSI Oversold");} if(r15>65){score+=20;reasons.push("RSI Overbought");} } else offReasons.push("RSI OFF");
+  if(isOn("f-trend")){ if(trendUp){score+=30;reasons.push("Trend UP");} if(trendDown){score+=30;reasons.push("Trend DOWN");} } else offReasons.push("Trend OFF");
+  if(isOn("f-vol")){ if(volStrong){score+=20;reasons.push("Vol Strong");} } else offReasons.push("Vol OFF");
+  if(isOn("f-macd")){ if(macd>0&&trendUp){score+=15;reasons.push("MACD Bull");} if(macd<0&&trendDown){score+=15;reasons.push("MACD Bear");} if(macd>0&&trendDown){score+=5;reasons.push("MACD + lekin Trend DOWN");} if(macd<0&&trendUp){score+=5;reasons.push("MACD - lekin Trend UP");} } else offReasons.push("MACD OFF");
+  if(isOn("f-agree")){ if((r15<45&&r1h<55)||(r15>55&&r1h>45)){score+=10;reasons.push("15m+1H Agree");} } else offReasons.push("Agree OFF");
+  if(isOn("f-sr")){ if(nearSupport && trendUp){score+=15;reasons.push("Near Support + UP");} if(nearResistance && trendDown){score+=15;reasons.push("Near Resistance + DOWN");} if((nearSupport || nearResistance) && !reasons.includes("Near Support + UP") && !reasons.includes("Near Resistance + DOWN")){ score+=5; reasons.push("Near S/R Level"); } } else offReasons.push("S/R OFF");
+  if(isOn("f-btc")){ let isAlt=!["BTCUSDT","ETHUSDT"].includes(sym); if(isAlt&&btcDown&&trendUp){score-=15;reasons.push("BTC Down - Alt Risk");} } else offReasons.push("BTC Filter OFF");
+  if(isOn("f-time")){ if(timeLow)score-=5; } else offReasons.push("Time Filter OFF");
+  if(isOn("f-news")){ if(volatile){reasons.push("⚠️ Volatile Hai");} } else offReasons.push("News Filter OFF");
+  if(score>98)score=98; if(score<0)score=0;
   let minConf=parseInt(document.getElementById("minConf").value);
   let mode=document.getElementById("mode").value;
   let type="WAIT",label="⏳ WAIT - Filter Agree Nahi",cls="sig-wait";
-  // NO RISK BLOCK - NO VOLATILE BLOCK
+  // V7.7 FIX: NO MISMATCH BLOCK - Sirf Score + Trend se signal
   if(score>=minConf){
-   if(trendUp&&r15<50&&macd>=0&&mode!=="short"){type="LONG";label=`🟢 STRONG LONG - BUY 📈 - ${score}% - ${levelLabel(score)}`;cls="sig-long";}
-   else if(trendDown&&r15>50&&macd<=0&&mode!=="long"){type="SHORT";label=`🔴 STRONG SHORT - SELL 📉 - ${score}% - ${levelLabel(score)}`;cls="sig-short";}
-   else{
-     // Agar Trend filter OFF hai to sirf RSI + MACD se bhi signal de do
-     if(!isOn("f-trend")){
-       if(r15<50&&macd>=0&&mode!=="short"){type="LONG";label=`🟢 LONG - BUY 📈 - ${score}% - ${levelLabel(score)}`;cls="sig-long";}
-       else if(r15>50&&macd<=0&&mode!=="long"){type="SHORT";label=`🔴 SHORT - SELL 📉 - ${score}% - ${levelLabel(score)}`;cls="sig-short";}
-       else{label="⏳ WAIT - Trend/MACD Mismatch";score=48;}
-     } else {label="⏳ WAIT - Trend/MACD Mismatch";score=48;}
-   }
+    if(trendUp && mode!=="short"){ type="LONG"; label=`🟢 STRONG LONG - BUY 📈 - ${score}% - ${levelLabel(score)}`; cls="sig-long"; }
+    else if(trendDown && mode!=="long"){ type="SHORT"; label=`🔴 STRONG SHORT - SELL 📉 - ${score}% - ${levelLabel(score)}`; cls="sig-short"; }
+    else if(!trendUp && !trendDown){
+      // Trend SIDEWAYS hai to RSI se direction lo
+      if(r15<50 && mode!=="short"){ type="LONG"; label=`🟢 LONG (RSI) - BUY 📈 - ${score}% - ${levelLabel(score)}`; cls="sig-long"; }
+      else if(r15>50 && mode!=="long"){ type="SHORT"; label=`🔴 SHORT (RSI) - SELL 📉 - ${score}% - ${levelLabel(score)}`; cls="sig-short"; }
+      else { label="⏳ WAIT - Sideways - Koi Clear Trend Nahi"; }
+    }
+    else { label="⏳ WAIT - Mode Filter (Only LONG / Only SHORT)"; }
   }
   let lev=score>=90?"10x":score>=85?"5x":score>=75?"3x":score>=50?"2x":"-";
   let entry=price,sl=type==="LONG"?price*0.992:price*1.008,tp=type==="LONG"?price*1.016:price*0.984;
@@ -340,29 +240,15 @@ async function scanAll(){
  let alertEl=document.getElementById("globalAlert");
  if(volatile && isOn("f-news")){alertEl.className="global warn";alertEl.innerText=`⚠️ VOLATILE WARNING - BTC ${btcMove.toFixed(2)}% hila hai, Signal phir bhi aayenge - Sambhal ke`;}
  else if(timeLow && isOn("f-time")){alertEl.className="global warn";alertEl.innerText="🌙 LOW LIQUIDITY (2-5 AM PK) - Leverage kam rakho";}
- else{alertEl.className="global safe";alertEl.innerText=`● MARKET SAFE - V7.6 Filter ON/OFF Active | BTC ${btcMove.toFixed(2)}% | 10 Coins Scanning | Aaj Loss: ${lossesToday} (No Limit)`;}
+ else{alertEl.className="global safe";alertEl.innerText=`● MARKET SAFE - V7.7 No Mismatch Block | BTC ${btcMove.toFixed(2)}% | 10 Coins Scanning | Aaj Loss: ${lossesToday} (No Limit)`;}
  let results=(await Promise.all(COINS.map(s=>analyzeOne(s,btcMove,btcDown,timeLow,volatile)))).filter(Boolean);
  lastResults=results;
  updateTopSignal(results,btcPrice,btcMove);
  results.forEach(r=>{ chartData[r.sym]=[...r.closes]; livePrices[r.sym]=r.price; });
- results.forEach(r=>{
-  if(r.type!=="WAIT"){
-   let ex=history.find(h=>h.sym===r.sym&&h.status==="PENDING");
-   if(!ex){ history.unshift({sym:r.sym,name:r.name,type:r.type,market:r.market,price:r.price,score:r.score,lev:r.lev,startTime:Date.now(),endTime:null,duration:"Running...",status:"PENDING"}); beep(); }
-  }
- });
- history=history.map(h=>{
-  if(h.status==="PENDING"){
-   let cur=results.find(x=>x.sym===h.sym);
-   if(cur){let d=(cur.price-h.price)/h.price*100; let isWin=false,isLoss=false;
-    if(h.type==="LONG"&&d>=1.6)isWin=true; else if(h.type==="LONG"&&d<=-0.8)isLoss=true;
-    else if(h.type==="SHORT"&&d<=-1.6)isWin=true; else if(h.type==="SHORT"&&d>=0.8)isLoss=true;
-    if(isWin||isLoss){ h.status=isWin?"WIN":"LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime); } else { h.duration="Chal raha hai... ⏳"; }
-   }
-  }return h;
- });
+ results.forEach(r=>{ if(r.type!=="WAIT"){ let ex=history.find(h=>h.sym===r.sym&&h.status==="PENDING"); if(!ex){ history.unshift({sym:r.sym,name:r.name,type:r.type,market:r.market,price:r.price,score:r.score,lev:r.lev,startTime:Date.now(),endTime:null,duration:"Running...",status:"PENDING"}); beep(); } } });
+ history=history.map(h=>{ if(h.status==="PENDING"){ let cur=results.find(x=>x.sym===h.sym); if(cur){let d=(cur.price-h.price)/h.price*100; let isWin=false,isLoss=false; if(h.type==="LONG"&&d>=1.6)isWin=true; else if(h.type==="LONG"&&d<=-0.8)isLoss=true; else if(h.type==="SHORT"&&d<=-1.6)isWin=true; else if(h.type==="SHORT"&&d>=0.8)isLoss=true; if(isWin||isLoss){ h.status=isWin?"WIN":"LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime); } else { h.duration="Chal raha hai... ⏳"; } } }return h; });
  if(history.length>60)history=history.slice(0,60);
- localStorage.setItem("v76_hist",JSON.stringify(history));
+ localStorage.setItem("v77_hist",JSON.stringify(history));
  render(results);renderHist();updateKPI();
 }
 function render(res){
@@ -371,10 +257,7 @@ function render(res){
   let badgeCls=r.score>=85?"b-high":r.score>=75?"b-mid":"b-low";
   let running=history.find(x=>x.sym===r.sym&&x.status==="PENDING");
   let timeHtml="";
-  if(r.type!=="WAIT"){
-    if(running){ timeHtml=`<div class="time-box"><div class="row"><span>🟢 Start Time = Trade Time</span><b>${fmt(running.startTime)}</b></div><div class="row"><span>🔴 End Time</span><b>Running... ⏳</b></div><div class="row"><span>⏱️ Duration</span><b>${durCalc(running.startTime,Date.now())} - Chal raha hai</b></div></div>`; }
-    else { timeHtml=`<div class="time-box"><div class="row"><span>🟢 Start Time = Trade Time</span><b>${fmt(Date.now())} (Abhi)</b></div><div class="row"><span>🔴 End Time</span><b>Target / SL hit hone pe</b></div><div class="row"><span>⏱️ Duration</span><b>Abhi start hua</b></div></div>`; }
-  }
+  if(r.type!=="WAIT"){ if(running){ timeHtml=`<div class="time-box"><div class="row"><span>🟢 Start Time = Trade Time</span><b>${fmt(running.startTime)}</b></div><div class="row"><span>🔴 End Time</span><b>Running... ⏳</b></div><div class="row"><span>⏱️ Duration</span><b>${durCalc(running.startTime,Date.now())} - Chal raha hai</b></div></div>`; } else { timeHtml=`<div class="time-box"><div class="row"><span>🟢 Start Time = Trade Time</span><b>${fmt(Date.now())} (Abhi)</b></div><div class="row"><span>🔴 End Time</span><b>Target / SL hit hone pe</b></div><div class="row"><span>⏱️ Duration</span><b>Abhi start hua</b></div></div>`; } }
   let typeHtml="";
   if(r.type!=="WAIT"){ typeHtml=`<div class="type-box fut">🔥 FUTURES SIGNAL - ${r.type} - ${r.actionText} - ${r.lev} | ${r.score}% - ${r.levelTxt}</div><div class="type-box ${r.type==="LONG"?"spot-ok":"spot-no"}">${r.spotMsg}</div>`; }
   let showRisk = isOn("f-risk");
@@ -391,22 +274,8 @@ function render(res){
  document.getElementById("grid").innerHTML=h;
  res.forEach((r,i)=>drawChart("chart"+i,r.closes));
 }
-function renderHist(){
- let b=document.getElementById("histBody");
- if(!history.length){b.innerHTML=`<tr><td colspan="8" style="text-align:center;color:#888">No signals yet</td></tr>`;return;}
- b.innerHTML=history.slice(0,30).map(h=>{
-   let endTxt=h.endTime?fmt(h.endTime):"Running... ⏳";
-   return `<tr><td><b>${h.name}</b></td><td style="color:${h.type==="LONG"?"#00ff88":"#ff4d6d"}">${h.type} - ${h.type==="LONG"?"BUY":"SELL"}</td><td>🔥 FUTURES</td><td>${h.lev}</td><td>${fmt(h.startTime)}</td><td>${endTxt}</td><td>${h.duration}</td><td class="${h.status==="WIN"?"win":h.status==="LOSS"?"loss":"pend"}">${h.status==="WIN"?"✅ WIN":h.status==="LOSS"?"❌ LOSS":"⏳ PENDING"}</td></tr>`;
- }).join("");
-}
-function updateKPI(){
- let w=history.filter(h=>h.status==="WIN").length,l=history.filter(h=>h.status==="LOSS").length,t=w+l;
- document.getElementById("kTotal").innerText=history.length;
- document.getElementById("kWin").innerText=w+" Win";
- document.getElementById("kLoss").innerText=l+" Loss";
- document.getElementById("kAcc").innerText=t?Math.round(w/t*100)+"%":"0%";
- let wr=document.getElementById("dashWinRate"); if(wr) wr.innerText=t?Math.round(w/t*100)+"%":"0%";
-}
+function renderHist(){ let b=document.getElementById("histBody"); if(!history.length){b.innerHTML=`<tr><td colspan="8" style="text-align:center;color:#888">No signals yet</td></tr>`;return;} b.innerHTML=history.slice(0,30).map(h=>{ let endTxt=h.endTime?fmt(h.endTime):"Running... ⏳"; return `<tr><td><b>${h.name}</b></td><td style="color:${h.type==="LONG"?"#00ff88":"#ff4d6d"}">${h.type} - ${h.type==="LONG"?"BUY":"SELL"}</td><td>🔥 FUTURES</td><td>${h.lev}</td><td>${fmt(h.startTime)}</td><td>${endTxt}</td><td>${h.duration}</td><td class="${h.status==="WIN"?"win":h.status==="LOSS"?"loss":"pend"}">${h.status==="WIN"?"✅ WIN":h.status==="LOSS"?"❌ LOSS":"⏳ PENDING"}</td></tr>`; }).join(""); }
+function updateKPI(){ let w=history.filter(h=>h.status==="WIN").length,l=history.filter(h=>h.status==="LOSS").length,t=w+l; document.getElementById("kTotal").innerText=history.length; document.getElementById("kWin").innerText=w+" Win"; document.getElementById("kLoss").innerText=l+" Loss"; document.getElementById("kAcc").innerText=t?Math.round(w/t*100)+"%":"0%"; let wr=document.getElementById("dashWinRate"); if(wr) wr.innerText=t?Math.round(w/t*100)+"%":"0%"; }
 setInterval(()=>{document.getElementById("clock").innerText=new Date().toLocaleString();},1000);
 loadFilters();renderHist();updateKPI();scanAll();
 setInterval(scanAll,60000);
