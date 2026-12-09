@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRO MAX BOT V7.8 - HARD BLOCK + TIME CALC</title>
+<title>PRO MAX BOT V7.10 - SAKHT + TOP 10</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#05080f;color:#fff;padding:10px;padding-bottom:40px}
@@ -24,8 +24,6 @@ body{background:#05080f;color:#fff;padding:10px;padding-bottom:40px}
 .dash-live span{font-size:11px;color:#9aa3b8}
 .global{margin:10px 0;padding:13px;border-radius:13px;text-align:center;font-weight:900;font-size:13px;line-height:1.4}
 .safe{background:#002d18;color:#00ff88;border:1px solid #00ff88}
-.danger{background:#2d0008;color:#ff4d6d;border:1px solid #ff4d6d}
-.warn{background:#2d1a00;color:#ffaa00;border:1px solid #ffaa00}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .kpi div{background:#121a2e;border:1px solid #26314f;padding:13px;border-radius:13px;text-align:center}
 .kpi b{font-size:19px;display:block}
@@ -74,7 +72,6 @@ th{color:#888;text-align:left;padding:8px 4px;border-bottom:1px solid #333}
 td{padding:9px 4px;border-bottom:1px solid #1a2238}
 .win{color:#00ff88;font-weight:900}.loss{color:#ff4d6d;font-weight:900}.pend{color:#ffaa00;font-weight:900}
 .note{background:#1a1500;border:1px solid #ffaa00;color:#ffdd88;padding:13px;border-radius:13px;font-size:12px;line-height:1.7;margin-top:12px}
-.risk-box{margin-top:11px;padding:11px;border-radius:11px;background:#002d18;border:1px solid #00ff88;font-size:12px;line-height:1.8;text-align:center;font-weight:700}
 .filter-box{background:#121a2e;border:1px solid #00ff88;border-radius:17px;padding:14px;margin:10px 0}
 .filter-box h3{font-size:14px;margin-bottom:10px;color:#00ff88}
 .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -92,10 +89,12 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238}
 .scanner-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:650px){.scanner-grid{grid-template-columns:1fr}}
 .scanner-item{background:#121a2e;border:1px solid #26314f;padding:10px;border-radius:11px;font-size:12px;line-height:1.7}
+.dur-box{background:#001a2e;border:2px solid #00bfff;border-radius:14px;padding:13px;margin:10px 0;text-align:center}
+.dur-box h3{color:#00bfff;font-size:14px;margin-bottom:8px}
 </style>
 </head>
 <body>
-<div class="top"><h1>🚀 PRO MAX BOT - V7.8 + SCANNER</h1><p><span class="live-dot"></span> 10 FILTER HARD BLOCK | NO LIMIT | TIME CALCULATOR | S FIX</p><small id="clock">Loading...</small></div>
+<div class="top"><h1>🚀 PRO MAX BOT - V7.10 - SAKHT + TOP 10</h1><p><span class="live-dot"></span> SAKHT FILTER | TOP 10 COINS | 30 MIN FAST TRADE</p><small id="clock">Loading...</small></div>
 <div id="topSignal" class="top-signal wait">⏳ ABHI: WAIT KARO<small>Scan ho raha hai...</small></div>
 <div class="dash-live">
 <div><b id="dashBtc">--</b><span>BTC Price - LIVE</span></div>
@@ -104,8 +103,20 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238}
 </div>
 <div id="globalAlert" class="global safe">● Checking...</div>
 
+<div class="dur-box">
+<h3>⏱️ TRADE DURATION - 30 MIN BEST HAI</h3>
+<div style="display:flex;gap:8px">
+<select id="tradeDur" onchange="scanAll()">
+<option value="15">⚡ 15 MIN - Scalp</option>
+<option value="30" selected>⏱️ 30 MIN - BEST - Fast + Safe</option>
+<option value="60">🐢 60 MIN - Slow</option>
+</select>
+</div>
+<p style="font-size:11px;color:#aaa;margin-top:8px" id="durInfo">30 Min Mode: TP 1.0% | SL 2.0% | Max 30 min</p>
+</div>
+
 <div class="scanner-box">
-<h3>🔎 MARKET SCANNER - V7.8 (Same as V7.7)</h3>
+<h3>🔎 MARKET SCANNER - V7.10 - TOP 10</h3>
 <div class="scanner-top">
 <button class="btn-scan-market" onclick="runScanner(true)">🔎 SCANNER CHALAO - TOP 30 SCAN</button>
 <button class="btn-scanner-on" onclick="setScanner(true)">✅ SCANNER: ON</button>
@@ -113,27 +124,26 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238}
 </div>
 <div style="display:flex;gap:8px;margin-bottom:10px">
 <select id="scannerMin"><option value="50">Scanner Min: 50%</option><option value="60" selected>Scanner Min: 60% - BEST</option><option value="70">Scanner Min: 70%</option></select>
-<select id="scannerCount"><option value="3">Top 3 Coins</option><option value="4" selected>Top 4 Coins</option><option value="5">Top 5 Coins</option></select>
+<select id="scannerCount"><option value="3">Top 3 Coins</option><option value="5">Top 5 Coins</option><option value="10" selected>Top 10 Coins - BEST</option></select>
 </div>
 <div id="scannerStatus" style="font-size:12px;font-weight:700;color:#00bfff;margin-bottom:8px">Scanner: ON</div>
 <div id="scannerGrid" class="scanner-grid"></div>
 </div>
 
 <div class="filter-box">
-<h3>✅ FILTERS - V7.8 HARD BLOCK - Sab ON Rakho, 1 FAIL to NO SIGNAL</h3>
+<h3>✅ FILTERS - V7.10 SAKHT - Sab ON Rakho, 1 FAIL to NO SIGNAL</h3>
 <div class="filter-grid">
-<label class="filter-item"><input type="checkbox" id="f-rsi" checked onchange="saveFilters()"> <span>1. RSI Filter <small>HARD BLOCK - Overbought pe roke ga</small></span></label>
+<label class="filter-item"><input type="checkbox" id="f-rsi" checked onchange="saveFilters()"> <span>1. RSI Filter - SAKHT <small>70 pe BLOCK</small></span></label>
 <label class="filter-item"><input type="checkbox" id="f-trend" checked onchange="saveFilters()"> <span>2. EMA Trend Filter <small>HARD BLOCK</small></span></label>
-<label class="filter-item"><input type="checkbox" id="f-vol" checked onchange="saveFilters()"> <span>3. Volume Filter <small>HARD BLOCK - WEAK pe NO SIGNAL</small></span></label>
-<label class="filter-item"><input type="checkbox" id="f-macd" checked onchange="saveFilters()"> <span>4. MACD Filter <small>V7.8 HARD BLOCK - Mismatch pe roke ga</small></span></label>
+<label class="filter-item"><input type="checkbox" id="f-vol" checked onchange="saveFilters()"> <span>3. Volume Filter - SAKHT <small>1.20x chahiye</small></span></label>
+<label class="filter-item"><input type="checkbox" id="f-macd" checked onchange="saveFilters()"> <span>4. MACD Filter <small>HARD BLOCK</small></span></label>
 <label class="filter-item"><input type="checkbox" id="f-agree" checked onchange="saveFilters()"> <span>5. 15m + 1H Agree <small>HARD BLOCK</small></span></label>
 <label class="filter-item"><input type="checkbox" id="f-btc" checked onchange="saveFilters()"> <span>6. BTC Filter <small>HARD BLOCK</small></span></label>
 <label class="filter-item"><input type="checkbox" id="f-time" checked onchange="saveFilters()"> <span>7. Time / Liquidity <small>HARD BLOCK</small></span></label>
-<label class="filter-item"><input type="checkbox" id="f-news" checked onchange="saveFilters()"> <span>8. News / Volatile <small>V7.8 HARD BLOCK - Volatile pe roke ga</small></span></label>
-<label class="filter-item"><input type="checkbox" id="f-sr" checked onchange="saveFilters()"> <span>9. Support / Resistance <small>HARD BLOCK - Resistance paas pe NO SIGNAL</small></span></label>
-<label class="filter-item"><input type="checkbox" id="f-risk" checked onchange="saveFilters()"> <span>10. Risk Info <small>V7.8 HARD BLOCK - Risk zyada pe roke ga</small></span></label>
+<label class="filter-item"><input type="checkbox" id="f-news" checked onchange="saveFilters()"> <span>8. News / Volatile <small>HARD BLOCK</small></span></label>
+<label class="filter-item"><input type="checkbox" id="f-sr" checked onchange="saveFilters()"> <span>9. Support / Resistance <small>HARD BLOCK</small></span></label>
+<label class="filter-item"><input type="checkbox" id="f-risk" checked onchange="saveFilters()"> <span>10. Risk Info <small>HARD BLOCK</small></span></label>
 </div>
-<p style="font-size:11px;color:#aaa;margin-top:8px">V7.8 Fix: Ab koi filter sirf Score nahi dega. Sab rokengay. Limit khatam hai.</p>
 </div>
 
 <div class="market">
@@ -148,7 +158,7 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238}
 <div><b id="kLoss" style="color:#ff4d6d">0 Loss</b><span>Loss</span></div>
 </div>
 <div class="ctrl">
-<button class="scan" onclick="scanAll(true)">🔍 SCAN ALL NOW - V7.8</button>
+<button class="scan" onclick="scanAll(true)">🔍 SCAN ALL NOW - V7.10</button>
 <button class="sound" onclick="toggleSound()" id="soundBtn">🔔 Sound: ON</button>
 <button class="clear" onclick="clearHist()">🗑 Clear</button>
 </div>
@@ -156,33 +166,28 @@ td{padding:9px 4px;border-bottom:1px solid #1a2238}
 <select id="minConf"><option value="50" selected>Min: 50% - Signal</option><option value="60">Min: 60% MEDIUM+</option><option value="65">Min: 65% STRONG</option><option value="80">Min: 80% STRONG ONLY</option></select>
 <select id="mode"><option value="both">Mode: LONG + SHORT</option><option value="long">Only LONG</option><option value="short">Only SHORT</option></select>
 </div>
-<div style="font-size:12px;color:#00bfff;font-weight:700;margin:6px 0" id="activeCoinsLabel">V7.8 Focus: Scanner...</div>
-<div id="grid" class="grid"><p style="text-align:center;padding:30px">⏳ V7.8 Live Loading...</p></div>
-<div class="hist"><h3>📜 Signal History - Start + End + Time Calculator</h3><table><thead><tr><th>Coin</th><th>Type</th><th>Market</th><th>Lev</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Status</th></tr></thead><tbody id="histBody"></tbody></table></div>
-<div class="note"><b>📈 V7.8:</b><br><b>1. NO LIMIT</b> - Jitne signal banen aayenge<br><b>2. HARD BLOCK</b> - 10/10 Filter PASS warna NO SIGNAL<br><b>3. TIME CALC</b> - Har signal pe Expected Time + Max 60 Min<br><b>4. S FIX</b> - SL ab Entry se 3% neeche, Entry ke barabar nahi</div>
+<div style="font-size:12px;color:#00bfff;font-weight:700;margin:6px 0" id="activeCoinsLabel">V7.10 Focus: Scanner...</div>
+<div id="grid" class="grid"><p style="text-align:center;padding:30px">⏳ V7.10 Live Loading...</p></div>
+<div class="hist"><h3>📜 Signal History - V7.10 SAKHT + TOP 10</h3><table><thead><tr><th>Coin</th><th>Type</th><th>Market</th><th>Lev</th><th>Start Time</th><th>End Time</th><th>Duration</th><th>Status</th></tr></thead><tbody id="histBody"></tbody></table></div>
+<div class="note"><b>📈 V7.10:</b><br><b>SAKHT Filter:</b> RSI 70 pe BLOCK | Volume 1.20x chahiye<br><b>TOP 10:</b> 30 coins me se Top 10 best coins<br><b>30 Min:</b> TP 1.0% | SL 2.0% | Max 30 Min</div>
 <script>
 const COINS=["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","LTCUSDT","BNBUSDT","ADAUSDT","AVAXUSDT","LINKUSDT"];
 const NAMES={BTCUSDT:"BTC",ETHUSDT:"ETH",SOLUSDT:"SOL",XRPUSDT:"XRP",DOGEUSDT:"DOGE",LTCUSDT:"LTC",BNBUSDT:"BNB",ADAUSDT:"ADA",AVAXUSDT:"AVAX",LINKUSDT:"LINK",DOTUSDT:"DOT",MATICUSDT:"MATIC",NEARUSDT:"NEAR",ATOMUSDT:"ATOM",APTUSDT:"APT",ARBUSDT:"ARB",OPUSDT:"OP",SUIUSDT:"SUI",FILUSDT:"FIL",TRXUSDT:"TRX",TONUSDT:"TON",PEPEUSDT:"PEPE",SHIBUSDT:"SHIB",ETCUSDT:"ETC",XLMUSDT:"XLM",HBARUSDT:"HBAR",INJUSDT:"INJ",FETUSDT:"FET",TAOUSDT:"TAO",RENDERUSDT:"RENDER"};
 const SCANNER_POOL=["BTCUSDT","ETHUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","LTCUSDT","BNBUSDT","ADAUSDT","AVAXUSDT","LINKUSDT","DOTUSDT","MATICUSDT","NEARUSDT","ATOMUSDT","APTUSDT","ARBUSDT","OPUSDT","SUIUSDT","FILUSDT","TRXUSDT","TONUSDT","PEPEUSDT","SHIBUSDT","ETCUSDT","XLMUSDT","HBARUSDT","INJUSDT","FETUSDT","TAOUSDT","RENDERUSDT"];
-let scannerOn=true; let activeCoins=[...COINS]; let history=JSON.parse(localStorage.getItem("v78_hist")||localStorage.getItem("v77_hist")||"[]");
+let scannerOn=true; let activeCoins=[...COINS]; let history=JSON.parse(localStorage.getItem("v710_hist")||localStorage.getItem("v79_hist")||"[]");
 let livePrices={}; let chartData={}; let soundOn=true;
+function getDur(){ return parseInt(document.getElementById("tradeDur").value||"30"); }
+function getTP_SL(){ let d=getDur(); if(d===15) return {tp:0.006, sl:0.015}; if(d===30) return {tp:0.010, sl:0.020}; return {tp:0.015, sl:0.030}; }
 function isOn(id){let el=document.getElementById(id); return el ? el.checked : true;}
-function saveFilters(){let s={}; ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{s[id]=isOn(id);}); localStorage.setItem("v78_filters",JSON.stringify(s));}
+function saveFilters(){let s={}; ["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-time","f-news","f-sr","f-risk"].forEach(id=>{s[id]=isOn(id);}); localStorage.setItem("v710_filters",JSON.stringify(s));}
 function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").innerText=soundOn?"🔔 Sound: ON":"🔕 Sound: OFF";}
-function clearHist(){if(confirm("History delete kar dun?")){history=[];localStorage.setItem("v78_hist","[]");renderHist();updateKPI();}}
+function clearHist(){if(confirm("History delete kar dun?")){history=[];localStorage.setItem("v710_hist","[]");renderHist();updateKPI();}}
 function beep(){if(!soundOn)return;try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.connect(a.destination);o.start();o.stop(a.currentTime+0.35);}catch(e){}}
 function fmt(t){return new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
 function durCalc(s,e){let d=Math.floor((e-s)/60000); if(d<1) return Math.floor((e-s)/1000)+" sec"; return d+" min";}
 function levelLabel(score){ if(score>=85) return "85%+ STRONG 🟢"; if(score>=70) return "70%+ MEDIUM 🟡"; if(score>=50) return "50%+ WEAK 🟠"; return "BLOCKED ❌"; }
-// V7.8 TIME CALCULATOR
-function calcTime(entry,tp,price){
-  let dist=Math.abs(tp-entry);
-  let perMin = price*0.0005; // avg speed per min
-  let est = Math.max(5, Math.ceil(dist/perMin));
-  if(est>60) est=60;
-  return {est:est, max:60, left:est};
-}
-function setScanner(on){ scannerOn=on; if(!on){activeCoins=[...COINS]; document.getElementById("activeCoinsLabel").innerText="V7.8 Focus: Purane 10 Coins (Scanner OFF)";} else {runScanner();} scanAll(); }
+function calcTime(entry,tp,price){ let dur=getDur(); let dist=Math.abs(tp-entry); let perMin = price*0.0005; let est = Math.max(3, Math.ceil(dist/perMin)); if(est>dur) est=dur; let info=document.getElementById("durInfo"); if(info){ let ts=getTP_SL(); info.innerText=`${dur} Min Mode: TP ${(ts.tp*100).toFixed(1)}% | SL ${(ts.sl*100).toFixed(1)}% | Expected ~${est} min | Max ${dur} min me Auto Close`; } return {est:est, max:dur, left:est}; }
+function setScanner(on){ scannerOn=on; if(!on){activeCoins=[...COINS]; document.getElementById("activeCoinsLabel").innerText="V7.10 Focus: Purane 10 Coins (Scanner OFF)";} else {runScanner();} scanAll(); }
 async function runScanner(manual){
  if(!scannerOn) return;
  document.getElementById("scannerStatus").innerText="🔎 Scanner chal raha hai...";
@@ -193,34 +198,33 @@ async function runScanner(manual){
   let minS=parseInt(document.getElementById("scannerMin").value); let cnt=parseInt(document.getElementById("scannerCount").value);
   let picked=all.filter(r=>r.score>=minS).slice(0,cnt); if(picked.length===0){picked=all.slice(0,cnt);}
   activeCoins=picked.map(r=>r.sym);
-  let sg=document.getElementById("scannerGrid"); sg.innerHTML=all.slice(0,10).map((r,i)=>{let isPicked=activeCoins.includes(r.sym); return `<div class="scanner-item" style="${isPicked?'border:2px solid #00ff88':''}"><b>${r.name} - ${r.score}% ${isPicked?'✅ V7.8 KO GAYA':''}</b><br>Trend: ${r.trend} | RSI: ${r.r15} | ${r.type!=='WAIT'?r.type:''}<br>Price: $${r.price.toFixed(2)}</div>`;}).join("");
-  document.getElementById("scannerStatus").innerText=`✅ Scanner Done - ${picked.length} coins V7.8 ko bheje`;
-  document.getElementById("activeCoinsLabel").innerText=`V7.8 Focus: ${picked.map(r=>r.name).join(', ')}`;
+  let sg=document.getElementById("scannerGrid"); sg.innerHTML=all.slice(0,10).map((r,i)=>{let isPicked=activeCoins.includes(r.sym); return `<div class="scanner-item" style="${isPicked?'border:2px solid #00ff88':''}"><b>${r.name} - ${r.score}% ${isPicked?'✅ V7.10 KO GAYA':''}</b><br>Trend: ${r.trend} | RSI: ${r.r15} | ${r.type!=='WAIT'?r.type:''}<br>Price: $${r.price.toFixed(2)}</div>`;}).join("");
+  document.getElementById("scannerStatus").innerText=`✅ Scanner Done - ${picked.length} coins V7.10 ko bheje`;
+  document.getElementById("activeCoinsLabel").innerText=`V7.10 Focus: ${picked.map(r=>r.name).join(', ')}`;
  }catch(e){activeCoins=[...COINS];}
 }
-function updateTopSignal(results,btcPrice,btcMove){let el=document.getElementById("topSignal"); let dashBtc=document.getElementById("dashBtc"); let dashTrend=document.getElementById("dashTrend"); if(dashBtc) dashBtc.innerText="$"+Math.round(btcPrice).toLocaleString(); if(dashTrend){dashTrend.innerText=btcMove>=0?"📈 UP":"📉 DOWN"; dashTrend.style.color=btcMove>=0?"#00ff88":"#ff4d6d";} let active=results.filter(r=>r.type!=="WAIT").sort((a,b)=>b.score-a.score)[0]; if(!active){el.className="top-signal wait"; el.innerHTML=`⏳ ABHI: WAIT KARO<small>Saare 10 Filters PASS nahi hue - V7.8 HARD BLOCK ne rok diya</small>`; return;} if(active.type==="LONG"){el.className="top-signal buy"; el.innerHTML=`🟢 ABHI: BUY LO - ${active.name} ${active.score}%<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Expected ~${active.timeCalc.est} min | Max 60 min</small>`;} else {el.className="top-signal sell"; el.innerHTML=`🔴 ABHI: SELL LO - ${active.name} ${active.score}%<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Expected ~${active.timeCalc.est} min</small>`;} }
+function updateTopSignal(results,btcPrice,btcMove){let el=document.getElementById("topSignal"); let dashBtc=document.getElementById("dashBtc"); let dashTrend=document.getElementById("dashTrend"); if(dashBtc) dashBtc.innerText="$"+Math.round(btcPrice).toLocaleString(); if(dashTrend){dashTrend.innerText=btcMove>=0?"📈 UP":"📉 DOWN"; dashTrend.style.color=btcMove>=0?"#00ff88":"#ff4d6d";} let active=results.filter(r=>r.type!=="WAIT").sort((a,b)=>b.score-a.score)[0]; if(!active){el.className="top-signal wait"; el.innerHTML=`⏳ ABHI: WAIT KARO<small>Saare 10 Filters PASS nahi hue - V7.10 SAKHT ne rok diya</small>`; return;} if(active.type==="LONG"){el.className="top-signal buy"; el.innerHTML=`🟢 ABHI: BUY LO - ${active.name} ${active.score}% - ${getDur()} MIN TRADE<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Expected ~${active.timeCalc.est} min | Max ${getDur()} min</small>`;} else {el.className="top-signal sell"; el.innerHTML=`🔴 ABHI: SELL LO - ${active.name} ${active.score}% - ${getDur()} MIN TRADE<small>Entry $${active.entry.toFixed(2)} | Target $${active.tp.toFixed(2)} | SL $${active.sl.toFixed(2)} | Expected ~${active.timeCalc.est} min</small>`;} }
 function rsiCalc(c,p=14){let g=0,l=0;for(let i=1;i<=p;i++){let d=c[i]-c[i-1];if(d>=0)g+=d;else l-=d;}let ag=g/p,al=l/p;for(let i=p+1;i<c.length;i++){let d=c[i]-c[i-1];if(d>=0){ag=(ag*(p-1)+d)/p;al=(al*(p-1))/p;}else{ag=(ag*(p-1))/p;al=(al*(p-1)-d)/p;}}if(al==0)return 100;return 100-(100/(1+ag/al));}
 function emaCalc(c,p){let k=2/(p+1),e=c[0];for(let i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e;}
 async function getK(s,tf){let r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${s}&interval=${tf}&limit=80`);return await r.json();}
 function drawChart(id,closes){let cv=document.getElementById(id);if(!cv)return;let ctx=cv.getContext("2d");let w=cv.width=300,h=cv.height=52;ctx.clearRect(0,0,w,h);let min=Math.min(...closes),max=Math.max(...closes);let up=closes[closes.length-1]>=closes[0];ctx.strokeStyle=up?"#00ff88":"#ff4d6d";ctx.lineWidth=2;ctx.beginPath();closes.forEach((p,i)=>{let x=i/(closes.length-1)*w;let y=h-((p-min)/(max-min||1))*h;if(i==0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();}
-async function updateLivePrices(){ try{ let r=await fetch(`https://api.binance.com/api/v3/ticker/price?symbols=${encodeURIComponent(JSON.stringify(activeCoins))}`); let data=await r.json(); data.forEach(d=>{ let old=livePrices[d.symbol]; let np=parseFloat(d.price); livePrices[d.symbol]=np; if(chartData[d.symbol]){chartData[d.symbol].push(np); if(chartData[d.symbol].length>50) chartData[d.symbol].shift();} let el=document.getElementById("price-"+d.symbol); if(el){el.innerText="$"+np.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4});} let idx=activeCoins.indexOf(d.symbol); if(chartData[d.symbol]) drawChart("chart"+idx, chartData[d.symbol]); }); }catch(e){} }
+async function updateLivePrices(){ try{ let r=await fetch(`https://api.binance.com/api/v3/ticker/price?symbols=${encodeURIComponent(JSON.stringify(activeCoins))}`); let data=await r.json(); data.forEach(d=>{ let np=parseFloat(d.price); livePrices[d.symbol]=np; if(chartData[d.symbol]){chartData[d.symbol].push(np); if(chartData[d.symbol].length>50) chartData[d.symbol].shift();} let el=document.getElementById("price-"+d.symbol); if(el){el.innerText="$"+np.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4});} let idx=activeCoins.indexOf(d.symbol); if(chartData[d.symbol]) drawChart("chart"+idx, chartData[d.symbol]); }); }catch(e){} }
 async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
  try{
   let [k15,k1h]=await Promise.all([getK(sym,"15m"),getK(sym,"1h")]);
   let c15=k15.map(x=>parseFloat(x[4])),c1h=k1h.map(x=>parseFloat(x[4])),v15=k15.map(x=>parseFloat(x[5]));
   let price=c15[c15.length-1]; let r15=rsiCalc(c15),r1h=rsiCalc(c1h);
   let e50=emaCalc(c1h,50),e200=emaCalc(c1h,200); let macd=emaCalc(c15,12)-emaCalc(c15,26);
-  let avgV=v15.slice(-21,-1).reduce((a,b)=>a+b,0)/20,volStrong=v15[v15.length-1]>avgV*1.05;
+  let avgV=v15.slice(-21,-1).reduce((a,b)=>a+b,0)/20,volStrong=v15[v15.length-1]>avgV*1.20;
   let trendUp=price>e50&&e50>e200,trendDown=price<e50&&e50<e200;
   let chg=((price-c1h[c1h.length-2])/c1h[c1h.length-2]*100);
   let support=Math.min(...c1h.slice(-80)); let resistance=Math.max(...c1h.slice(-80));
   let nearSupport=Math.abs(price-support)/support*100 < 1.0; let nearResistance=Math.abs(price-resistance)/resistance*100 < 1.0;
   let srTxt=nearSupport?`Support $${support.toFixed(2)} ke paas` : nearResistance?`Resistance $${resistance.toFixed(2)} ke paas` : `Support $${support.toFixed(2)} / Resist $${resistance.toFixed(2)}`;
-  // V7.8 HARD BLOCK - SARE FILTERS
   let blockReasons=[];
-  if(isOn("f-rsi") && (r15>75 || r15<20)) blockReasons.push("RSI Extreme");
+  if(isOn("f-rsi") && (r15>70 || r15<25)) blockReasons.push("RSI Extreme - SAKHT");
   if(isOn("f-trend") && !trendUp && !trendDown) blockReasons.push("No Clear Trend");
-  if(isOn("f-vol") && !volStrong) blockReasons.push("Volume WEAK ❌");
+  if(isOn("f-vol") && !volStrong) blockReasons.push("Volume WEAK ❌ - SAKHT 1.20x");
   if(isOn("f-macd") && ((macd>0 && trendDown) || (macd<0 && trendUp))) blockReasons.push("MACD Mismatch ❌");
   if(isOn("f-agree") && !((r15<45&&r1h<55)||(r15>55&&r1h>45))) blockReasons.push("15m+1H Agree Nahi");
   if(isOn("f-btc") && btcDown && trendUp && !["BTCUSDT","ETHUSDT"].includes(sym)) blockReasons.push("BTC Down");
@@ -229,7 +233,7 @@ async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
   if(isOn("f-sr") && nearResistance && trendUp) blockReasons.push("Resistance Paas");
   if(isOn("f-sr") && nearSupport && trendDown) blockReasons.push("Support Paas + DOWN");
   if(isOn("f-risk") && Math.abs(chg)>5) blockReasons.push("Risk Zyada - 5%+ Move");
-  let score=0,reasons=[];
+  let score=0;
   if(trendUp) score+=30; if(trendDown) score+=30;
   if(r15<35||r15>65) score+=20; if(volStrong) score+=20;
   if(macd>0&&trendUp) score+=15; if(macd<0&&trendDown) score+=15;
@@ -237,28 +241,21 @@ async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
   if(nearSupport&&trendUp) score+=15; if(nearResistance&&trendDown) score+=15;
   if(score>98)score=98;
   let minConf=parseInt(document.getElementById("minConf").value); let mode=document.getElementById("mode").value;
-  let type="WAIT",label="⏳ WAIT - V7.8 HARD BLOCK",cls="sig-wait";
-  // V7.8 - Agar 1 bhi BLOCK to NO SIGNAL
-  if(blockReasons.length>0){
-    type="WAIT"; label=`⛔ BLOCKED - ${blockReasons.join(" | ")}`; cls="sig-wait"; score=0;
-  } else if(score>=minConf){
-    if(trendUp && mode!=="short"){type="LONG"; label=`🟢 STRONG LONG - BUY 📈 - ${score}% - ${levelLabel(score)}`; cls="sig-long";}
-    else if(trendDown && mode!=="long"){type="SHORT"; label=`🔴 STRONG SHORT - SELL 📉 - ${score}% - ${levelLabel(score)}`; cls="sig-short";}
-    else if(!trendUp && !trendDown){
-      if(r15<50 && mode!=="short"){type="LONG"; label=`🟢 LONG (RSI) - ${score}%`; cls="sig-long";}
-      else if(r15>50 && mode!=="long"){type="SHORT"; label=`🔴 SHORT (RSI) - ${score}%`; cls="sig-short";}
-    }
+  let type="WAIT",label="⏳ WAIT - V7.10 SAKHT",cls="sig-wait";
+  if(blockReasons.length>0){ type="WAIT"; label=`⛔ BLOCKED - ${blockReasons.join(" | ")}`; cls="sig-wait"; score=0; }
+  else if(score>=minConf){
+    if(trendUp && mode!=="short"){type="LONG"; label=`🟢 STRONG LONG - BUY 📈 - ${score}% - ${getDur()} MIN`; cls="sig-long";}
+    else if(trendDown && mode!=="long"){type="SHORT"; label=`🔴 STRONG SHORT - SELL 📉 - ${score}% - ${getDur()} MIN`; cls="sig-short";}
   }
   let lev=score>=90?"10x":score>=85?"5x":score>=75?"3x":score>=50?"2x":"-";
-  let entry=price;
-  // V7.8 S FIX - SL kabhi Entry ke barabar nahi hoga
-  let sl=type==="LONG"?price*0.97:price*1.03;
-  let tp=type==="LONG"?price*1.015:price*0.985;
+  let entry=price; let ts=getTP_SL();
+  let sl=type==="LONG"?price*(1-ts.sl):price*(1+ts.sl);
+  let tp=type==="LONG"?price*(1+ts.tp):price*(1-ts.tp);
   let timeCalc = calcTime(entry,tp,price);
   let market="FUTURES";
   let spotMsg = type==="LONG" ? "✅ SPOT me bhi le sakte ho" : type==="SHORT" ? "❌ SPOT me NAHI - SHORT sirf FUTURE me" : "";
   let actionText = type==="LONG" ? "BUY 📈" : type==="SHORT" ? "SELL 📉" : "";
-  return{sym,name:NAMES[sym]||sym.replace("USDT",""),price,chg,r15:r15.toFixed(1),r1h:r1h.toFixed(1),trend:trendUp?"UP ✅":trendDown?"DOWN 🔻":"SIDEWAYS ➖",vol:volStrong?"STRONG ✅":"WEAK ❌",macd:macd.toFixed(4),score,type,label,cls,reasons,lev,entry,sl,tp,closes:c15.slice(-40),market,spotMsg,actionText,levelTxt:levelLabel(score),support,resistance,srTxt,timeCalc,blockReasons};
+  return{sym,name:NAMES[sym]||sym.replace("USDT",""),price,chg,r15:r15.toFixed(1),r1h:r1h.toFixed(1),trend:trendUp?"UP ✅":trendDown?"DOWN 🔻":"SIDEWAYS ➖",vol:volStrong?"STRONG ✅":"WEAK ❌",macd:macd.toFixed(4),score,type,label,cls,lev,entry,sl,tp,closes:c15.slice(-40),market,spotMsg,actionText,levelTxt:levelLabel(score),support,resistance,srTxt,timeCalc,blockReasons};
  }catch(e){return null;}
 }
 async function scanAll(){
@@ -266,13 +263,14 @@ async function scanAll(){
  document.getElementById("mTime").innerText=timeLow?"🌙 LOW LIQUIDITY (2-5 AM)":"☀️ GOOD LIQUIDITY";
  let btcK=await getK("BTCUSDT","1h"); let btcCloses=btcK.map(x=>parseFloat(x[4])); let btcPrice=btcCloses[btcCloses.length-1],btcPrev=btcCloses[btcCloses.length-2]; let btcMove=((btcPrice-btcPrev)/btcPrev*100); let volatile=Math.abs(btcMove)>2,btcDown=btcMove<-0.5;
  document.getElementById("mBtc").innerText=`BTC ${btcMove.toFixed(2)}% ${volatile?"⚠️ VOLATILE":btcDown?"🔻 DOWN":"📈 UP"}`;
- document.getElementById("globalAlert").className="global safe"; document.getElementById("globalAlert").innerText=`● V7.8 HARD BLOCK ACTIVE - 10/10 Filters Must PASS | NO LIMIT | BTC ${btcMove.toFixed(2)}%`;
+ document.getElementById("globalAlert").className="global safe"; document.getElementById("globalAlert").innerText=`● V7.10 SAKHT + TOP 10 | ${getDur()} MIN MODE | BTC ${btcMove.toFixed(2)}%`;
  let results=(await Promise.all(activeCoins.map(s=>analyzeOne(s,btcMove,btcDown,timeLow,volatile)))).filter(Boolean);
  updateTopSignal(results,btcPrice,btcMove);
  results.forEach(r=>{ chartData[r.sym]=[...r.closes]; livePrices[r.sym]=r.price; });
- results.forEach(r=>{ if(r.type!=="WAIT"){ let ex=history.find(h=>h.sym===r.sym&&h.status==="PENDING"); if(!ex){ history.unshift({sym:r.sym,name:r.name,type:r.type,market:r.market,price:r.price,score:r.score,lev:r.lev,startTime:Date.now(),endTime:null,duration:"Running...",status:"PENDING"}); beep(); } } });
- history=history.map(h=>{ if(h.status==="PENDING"){ let cur=results.find(x=>x.sym===h.sym); if(cur){let d=(cur.price-h.price)/h.price*100; let isWin=false,isLoss=false; if(h.type==="LONG"&&d>=1.5)isWin=true; else if(h.type==="LONG"&&d<=-3)isLoss=true; else if(h.type==="SHORT"&&d<=-1.5)isWin=true; else if(h.type==="SHORT"&&d>=3)isLoss=true; if(isWin||isLoss){ h.status=isWin?"WIN":"LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime); } else { h.duration="Chal raha hai... ⏳"; } } }return h; });
- if(history.length>60)history=history.slice(0,60); localStorage.setItem("v78_hist",JSON.stringify(history));
+ results.forEach(r=>{ if(r.type!=="WAIT"){ let ex=history.find(h=>h.sym===r.sym&&h.status==="PENDING"); if(!ex){ history.unshift({sym:r.sym,name:r.name,type:r.type,market:r.market,price:r.price,score:r.score,lev:r.lev,startTime:Date.now(),endTime:null,duration:"Running...",status:"PENDING",dur:getDur(),tp:r.tp,sl:r.sl}); beep(); } } });
+ let dur=getDur(); let ts=getTP_SL();
+ history=history.map(h=>{ if(h.status==="PENDING"){ let cur=results.find(x=>x.sym===h.sym); let timeOver=(Date.now()-h.startTime) > (h.dur||30)*60000; if(cur){let d=(cur.price-h.price)/h.price*100; let isWin=false,isLoss=false; if(h.type==="LONG"&&d>=ts.tp*100)isWin=true; else if(h.type==="LONG"&&d<=-ts.sl*100)isLoss=true; else if(h.type==="SHORT"&&d<=-ts.tp*100)isWin=true; else if(h.type==="SHORT"&&d>=ts.sl*100)isLoss=true; if(isWin||isLoss||timeOver){ h.status=isWin?"WIN":isLoss?"LOSS":(d>0&&h.type==="LONG"||d<0&&h.type==="SHORT")?"WIN":"LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime)+(timeOver&&!isWin&&!isLoss?" (Time Over)":""); } else { h.duration="Chal raha hai... ⏳"; } } }return h; });
+ if(history.length>60)history=history.slice(0,60); localStorage.setItem("v710_hist",JSON.stringify(history));
  render(results);renderHist();updateKPI();
 }
 function render(res){
@@ -281,14 +279,14 @@ function render(res){
   let badgeCls=r.score>=85?"b-high":r.score>=75?"b-mid":"b-low";
   let running=history.find(x=>x.sym===r.sym&&x.status==="PENDING");
   let timeHtml="";
-  if(r.type!=="WAIT"){ timeHtml=`<div class="time-box"><div class="row"><span>🟢 Start Time</span><b>${running?fmt(running.startTime):fmt(Date.now())}</b></div><div class="row"><span>🔴 End Time</span><b>${running?"Running... ⏳":"Target / SL hit hone pe"}</b></div><div class="row"><span>⏱️ Expected Duration</span><b>~${r.timeCalc.est} min chalega</b></div><div class="row"><span>⏱️ Max Time</span><b>60 min - Uske baad AUTO CLOSE</b></div><div class="row"><span>⏱️ Time Left</span><b>${running?durCalc(running.startTime,Date.now())+" ho gaya":"Abhi start hua"}</b></div></div>`; }
+  if(r.type!=="WAIT"){ timeHtml=`<div class="time-box"><div class="row"><span>🟢 Start Time</span><b>${running?fmt(running.startTime):fmt(Date.now())}</b></div><div class="row"><span>⏱️ Expected Duration</span><b>~${r.timeCalc.est} min chalega</b></div><div class="row"><span>⏱️ Max Time</span><b>${getDur()} min - Uske baad AUTO CLOSE</b></div><div class="row"><span>⏱️ Time Left</span><b>${running?durCalc(running.startTime,Date.now())+" ho gaya":"Abhi start hua"}</b></div></div>`; }
   else { timeHtml=`<div class="time-box"><div class="row"><span>⛔ Kyun Ruka?</span><b>${r.blockReasons.join(", ")||"Score Kam"}</b></div><div class="row"><span>⏱️ Time Calc</span><b>Signal aayega tabhi Time batayega</b></div></div>`; }
-  let typeHtml=""; if(r.type!=="WAIT"){ typeHtml=`<div class="type-box fut">🔥 FUTURES SIGNAL - ${r.type} - ${r.actionText} - ${r.lev} | ${r.score}%</div><div class="type-box ${r.type==="LONG"?"spot-ok":"spot-no"}">${r.spotMsg}</div>`; }
+  let typeHtml=""; if(r.type!=="WAIT"){ typeHtml=`<div class="type-box fut">🔥 FUTURES SIGNAL - ${r.type} - ${r.actionText} - ${r.lev} | ${r.score}% | ${getDur()} MIN</div><div class="type-box ${r.type==="LONG"?"spot-ok":"spot-no"}">${r.spotMsg}</div>`; }
   h+=`<div class="card ${r.type==="LONG"?"long":r.type==="SHORT"?"short":""}"><div class="head"><span class="coin">${r.name}/USDT ${r.type!=="WAIT" ? `- ${r.actionText}` : ""}</span><span class="badge ${badgeCls}">${r.score}% - ${r.levelTxt}</span></div>
   <div class="price" id="price-${r.sym}">$${r.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4})}</div>
   <div style="font-size:11px;color:#00ff88"><span class="live-dot"></span> LIVE | ${r.chg>=0?"▲":"▼"} ${r.chg.toFixed(2)}% (1H)</div>
   <canvas id="chart${i}"></canvas>
-  <div class="detail"><div class="row"><span>RSI 15m / 1H</span><b>${r.r15} / ${r.r1h}</b></div><div class="row"><span>Trend</span><b>${r.trend}</b></div><div class="row"><span>Volume</span><b>${r.vol}</b></div><div class="row"><span>Support / Resistance</span><b style="color:#ffaa00">${r.srTxt}</b></div><div class="row"><span>Action</span><b>${r.type!=="WAIT" ? r.actionText + " - " + r.type : "BLOCKED"}</b></div><div class="row"><span>Level</span><b>${r.levelTxt}</b></div></div>
+  <div class="detail"><div class="row"><span>RSI 15m / 1H</span><b>${r.r15} / ${r.r1h}</b></div><div class="row"><span>Trend</span><b>${r.trend}</b></div><div class="row"><span>Volume</span><b>${r.vol}</b></div><div class="row"><span>Support / Resistance</span><b style="color:#ffaa00">${r.srTxt}</b></div><div class="row"><span>Action</span><b>${r.type!=="WAIT" ? r.actionText + " - " + r.type : "BLOCKED"}</b></div><div class="row"><span>Duration</span><b>${getDur()} MIN TRADE</b></div></div>
   <div class="bar"><div class="fill" style="width:${r.score}%"></div></div>
   <div class="sig ${r.cls}">${r.label}<br><span style="font-size:11px">Leverage: ${r.lev} | Action: ${r.actionText}</span></div>
   ${r.type!=="WAIT"?`${typeHtml}<div class="trade"><div><span>ENTRY</span><b>$${r.entry.toFixed(2)}</b></div><div><span>TARGET</span><b style="color:#00ff88">$${r.tp.toFixed(2)}</b></div><div><span>STOP LOSS</span><b style="color:#ff4d6d">$${r.sl.toFixed(2)}</b></div><div><span>LEVERAGE</span><b style="color:#ffaa00">${r.lev}</b></div></div>${timeHtml}`:timeHtml}
