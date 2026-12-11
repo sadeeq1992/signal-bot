@@ -72,7 +72,7 @@ canvas{width:100%;height:52px;background:#0a0f1f;border-radius:11px;margin-top:1
 table{width:100%;border-collapse:collapse;font-size:12px;min-width:900px}
 th{color:#888;text-align:left;padding:8px 4px;border-bottom:1px solid #333}
 td{padding:9px 4px;border-bottom:1px solid #1a2238}
-.win{color:#00ff88;font-weight:900}.loss{color:#ff4d6d;font-weight:900}.pend{color:#ffaa00;font-weight:900}
+.win{color:#00ff88;font-weight:900}.loss{color:#ff4d6d;font-weight:900}.pend{color:#ffaa00;font-weight:900}.smallwin{color:#00ccff;font-weight:900}
 .note{background:#1a1500;border:1px solid #ffaa00;color:#ffdd88;padding:13px;border-radius:13px;font-size:12px;line-height:1.7;margin-top:12px}
 .filter-box{background:#121a2e;border:1px solid #00ff88;border-radius:17px;padding:14px;margin:10px 0}
 .filter-box h3{font-size:14px;margin-bottom:10px;color:#00ff88}
@@ -187,8 +187,10 @@ const ALL_FILTER_IDS=["f-rsi","f-trend","f-vol","f-macd","f-agree","f-btc","f-ti
 let scannerOn=true; let activeCoins=[...COINS]; let history=JSON.parse(localStorage.getItem("v713_hist")||"[]");
 let livePrices={}; let chartData={}; let soundOn=true;
 function getDur(){ return parseInt(document.getElementById("tradeDur").value||"45"); }
-function getTP_SL(){ let d=getDur(); if(d===15) return {tp:0.004, sl:0.008}; if(d===30) return {tp:0.006, sl:0.012}; if(d===45) return {tp:0.006, sl:0.012}; return {tp:0.010, sl:0.020}; }
-function getPassRule(){ return parseInt(document.getElementById("passRule") ? document.getElementById("passRule").value : "14"); }
+// --- IMPROVEMENT 4 SIRF YAHAN - Smart TP/SL, baqi sab waisa ---
+function getTP_SL(atrPct){ let d=getDur(); let baseTp; if(atrPct){ baseTp=Math.max(0.003, Math.min(0.008, atrPct*0.5)); if(d===15) baseTp*=0.7; if(d===30) baseTp*=0.85; if(d===60) baseTp*=1.3; } else { if(d===15) baseTp=0.004; else if(d===30) baseTp=0.006; else if(d===45) baseTp=0.006; else baseTp=0.010; } return {tp:baseTp, sl:baseTp*2.5}; }
+// --- IMPROVEMENT 3 SIRF YAHAN - Default 14 se 15 ---
+function getPassRule(){ return parseInt(document.getElementById("passRule") ? document.getElementById("passRule").value : "15"); }
 function isOn(id){let el=document.getElementById(id); return el ? el.checked : true;}
 function saveFilters(){let s={}; ALL_FILTER_IDS.forEach(id=>{s[id]=isOn(id);}); localStorage.setItem("v713_filters",JSON.stringify(s));}
 function formatPrice(price){ if(price>=1000) return price.toFixed(2); if(price>=100) return price.toFixed(2); if(price>=1) return price.toFixed(4); if(price>=0.01) return price.toFixed(6); if(price>=0.0001) return price.toFixed(8); return price.toFixed(10); }
@@ -286,7 +288,6 @@ async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
   if(score>98)score=98;
   let originalScore=score;
   let minConf=parseInt(document.getElementById("minConf").value); let mode=document.getElementById("mode").value;
-  // V7.13 SAKHT - Dono conditions lazmi: Pass >= required AND Score >= minConf, warna WAIT
   let type="WAIT",label=`⏳ WAIT - ${score}% - Pass ${passCount}/${totalOn} - Need ${required}`,cls="sig-wait";
   if(passCount<required){ type="WAIT"; label=`⛔ BLOCKED - ${score}% - Pass ${passCount}/${totalOn} - Need ${required} | ${blockReasons.slice(0,3).join(" | ")}`; cls="sig-wait"; }
   else if(score<minConf){ type="WAIT"; label=`⏳ WAIT - ${score}% < Min ${minConf}% - Pass ${passCount}/${totalOn} - V7.13 SAKHT`; cls="sig-wait"; }
@@ -295,9 +296,10 @@ async function analyzeOne(sym,btcMove,btcDown,timeLow,volatile){
     else if(trendDown && mode!=="long"){type="SHORT"; label=`🔴 STRONG SHORT - SELL 📉 - ${score}% - Pass ${passCount}/${totalOn} - ${getDur()} MIN`; cls="sig-short";}
     else { label=`⏳ MODE BLOCK - ${score}% - Pass ${passCount}/${totalOn}`; }
   }
-  // V7.13 Leverage SAKHT: Weak ko 10x nahi
   let lev=score>=90?"10x":score>=85?"5x":score>=75?"3x":"2x";
-  let entry=formatPriceNum(price); let ts=getTP_SL();
+  let entry=formatPriceNum(price);
+  // IMPROVEMENT 4 - Smart TP yahan use ho raha hai, ATR se
+  let ts=getTP_SL(atr/price);
   let sl=type==="LONG"?formatPriceNum(price*(1-ts.sl)):formatPriceNum(price*(1+ts.sl));
   let tp=type==="LONG"?formatPriceNum(price*(1+ts.tp)):formatPriceNum(price*(1-ts.tp));
   let timeCalc = calcTime(entry,tp,price);
@@ -316,19 +318,17 @@ async function scanAll(){
  let results=(await Promise.all(activeCoins.map(s=>analyzeOne(s,btcMove,btcDown,timeLow,volatile)))).filter(Boolean);
  updateTopSignal(results,btcPrice,btcMove);
  results.forEach(r=>{ chartData[r.sym]=[...r.closes]; livePrices[r.sym]=r.price; });
- // V7.13 SAKHT - Sirf tabhi PENDING banao jab type WAIT na ho (matlab Pass + Min dono pass)
  results.forEach(r=>{ if(r.type!=="WAIT"){ let ex=history.find(h=>h.sym===r.sym&&h.status==="PENDING"); if(!ex){ history.unshift({sym:r.sym,name:r.name,type:r.type,market:r.market,price:r.price,score:r.score,lev:r.lev,startTime:Date.now(),endTime:null,duration:"Running...",status:"PENDING",dur:getDur(),tp:r.tp,sl:r.sl,entry:r.entry,passCount:r.passCount}); beep(); } } });
  let dur=getDur(); let ts=getTP_SL();
- // V7.13 TIME OVER FIX - PENDING wale coins ke liye bhi price lao, chahe wo Top 10 me na hon
  let pendingSyms=history.filter(h=>h.status==="PENDING").map(h=>h.sym);
  let pendingPrices={};
  try{ if(pendingSyms.length){ let pr=await fetch(`https://api.binance.com/api/v3/ticker/price?symbols=${encodeURIComponent(JSON.stringify(pendingSyms))}`).then(r=>r.json()); pr.forEach(d=>pendingPrices[d.symbol]=parseFloat(d.price)); } }catch(e){}
- history=history.map(h=>{ if(h.status==="PENDING"){ let cur=results.find(x=>x.sym===h.sym); let curPrice=cur?cur.price:pendingPrices[h.sym]; let timeOver=(Date.now()-h.startTime) > (h.dur||45)*60000; if(curPrice!==undefined){let d=(curPrice-h.price)/h.price*100; let isWin=false,isLoss=false; if(h.type==="LONG"&&d>=0.6)isWin=true; else if(h.type==="LONG"&&d<=-1.2)isLoss=true; else if(h.type==="SHORT"&&d<=-0.6)isWin=true; else if(h.type==="SHORT"&&d>=1.2)isLoss=true; if(isWin||isLoss||timeOver){ h.status=isWin?"WIN":isLoss?"LOSS":(d>0&&h.type==="LONG"||d<0&&h.type==="SHORT")?"WIN":"LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime)+(timeOver&&!isWin&&!isLoss?" (Time Over)":""); } else { h.duration="Chal raha hai... ⏳"; } } else if(timeOver){ h.status="LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime)+" (Time Over - FORCE CLOSE)"; } }return h; });
+ // --- IMPROVEMENT 1 SIRF YAHAN - Time Over = SMALL WIN ---
+ history=history.map(h=>{ if(h.status==="PENDING"){ let cur=results.find(x=>x.sym===h.sym); let curPrice=cur?cur.price:pendingPrices[h.sym]; let timeOver=(Date.now()-h.startTime) > (h.dur||45)*60000; if(curPrice!==undefined){let d=(curPrice-h.price)/h.price*100; let isWin=false,isLoss=false; let tpPct=h.tp&&h.entry?Math.abs(h.tp-h.entry)/h.entry*100:0.6; let slPct=h.sl&&h.entry?Math.abs(h.sl-h.entry)/h.entry*100:1.2; if(h.type==="LONG"&&d>=tpPct)isWin=true; else if(h.type==="LONG"&&d<=-slPct)isLoss=true; else if(h.type==="SHORT"&&d<=-tpPct)isWin=true; else if(h.type==="SHORT"&&d>=slPct)isLoss=true; if(isWin||isLoss||timeOver){ if(isWin) h.status="WIN"; else if(isLoss) h.status="LOSS"; else if(timeOver){ if((d>0&&h.type==="LONG")||(d<0&&h.type==="SHORT")){ h.status = Math.abs(d)>=0.1 ? "WIN" : "SMALL WIN"; } else { h.status="LOSS"; } } h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime)+(timeOver&&!isWin&&!isLoss?" (Time Over)":""); } else { h.duration="Chal raha hai... ⏳"; } } else if(timeOver){ h.status="LOSS"; h.endTime=Date.now(); h.duration=durCalc(h.startTime,h.endTime)+" (Time Over - FORCE CLOSE)"; } }return h; });
  if(history.length>60)history=history.slice(0,60); localStorage.setItem("v713_hist",JSON.stringify(history));
  render(results);renderHist();updateKPI();
 }
 function render(res){
- // V7.13 PIN - Sirf asli SIGNAL (type != WAIT) wala PIN hoga, PENDING history se PIN nahi hoga
  let sorted=[...res].sort((a,b)=>{
    let aPin = a.type!=="WAIT" ? 0 : 1;
    let bPin = b.type!=="WAIT" ? 0 : 1;
@@ -356,8 +356,8 @@ function render(res){
  });
  document.getElementById("grid").innerHTML=h; sorted.forEach((r,i)=>drawChart("chart"+i,r.closes));
 }
-function renderHist(){ let b=document.getElementById("histBody"); if(!history.length){b.innerHTML=`<tr><td colspan="12" style="text-align:center;color:#888">No signals yet - V7.13 Fresh Start</td></tr>`;return;} b.innerHTML=history.slice(0,30).map(h=>{ let endTxt=h.endTime?fmt(h.endTime):"Running... ⏳"; return `<tr><td><b>${h.name}</b></td><td style="color:${h.type==="LONG"?"#00ff88":"#ff4d6d"}">${h.type} - ${h.type==="LONG"?"BUY":"SELL"}</td><td>🔥 FUTURES</td><td>${h.lev}</td><td>${h.score}%</td><td>$${formatPrice(h.entry||h.price)}</td><td style="color:#00ff88">$${formatPrice(h.tp)}</td><td style="color:#ff4d6d">$${formatPrice(h.sl)}</td><td>${fmt(h.startTime)}</td><td>${endTxt}</td><td>${h.duration}</td><td class="${h.status==="WIN"?"win":h.status==="LOSS"?"loss":"pend"}">${h.status==="WIN"?"✅ WIN":h.status==="LOSS"?"❌ LOSS":"⏳ PENDING"}</td></tr>`; }).join(""); }
-function updateKPI(){ let w=history.filter(h=>h.status==="WIN").length,l=history.filter(h=>h.status==="LOSS").length,t=w+l; document.getElementById("kTotal").innerText=history.length; document.getElementById("kWin").innerText=w+" Win"; document.getElementById("kLoss").innerText=l+" Loss"; document.getElementById("kAcc").innerText=t?Math.round(w/t*100)+"%":"0%"; let wr=document.getElementById("dashWinRate"); if(wr) wr.innerText=t?Math.round(w/t*100)+"%":"0%"; }
+function renderHist(){ let b=document.getElementById("histBody"); if(!history.length){b.innerHTML=`<tr><td colspan="12" style="text-align:center;color:#888">No signals yet - V7.13 Fresh Start</td></tr>`;return;} b.innerHTML=history.slice(0,30).map(h=>{ let endTxt=h.endTime?fmt(h.endTime):"Running... ⏳"; let stCls=h.status==="WIN"?"win":h.status==="LOSS"?"loss":h.status==="SMALL WIN"?"smallwin":"pend"; let stTxt=h.status==="WIN"?"✅ WIN":h.status==="LOSS"?"❌ LOSS":h.status==="SMALL WIN"?"🔵 SMALL WIN":"⏳ PENDING"; return `<tr><td><b>${h.name}</b></td><td style="color:${h.type==="LONG"?"#00ff88":"#ff4d6d"}">${h.type} - ${h.type==="LONG"?"BUY":"SELL"}</td><td>🔥 FUTURES</td><td>${h.lev}</td><td>${h.score}%</td><td>$${formatPrice(h.entry||h.price)}</td><td style="color:#00ff88">$${formatPrice(h.tp)}</td><td style="color:#ff4d6d">$${formatPrice(h.sl)}</td><td>${fmt(h.startTime)}</td><td>${endTxt}</td><td>${h.duration}</td><td class="${stCls}">${stTxt}</td></tr>`; }).join(""); }
+function updateKPI(){ let w=history.filter(h=>h.status==="WIN"||h.status==="SMALL WIN").length,l=history.filter(h=>h.status==="LOSS").length,t=w+l; document.getElementById("kTotal").innerText=history.length; document.getElementById("kWin").innerText=w+" Win"; document.getElementById("kLoss").innerText=l+" Loss"; document.getElementById("kAcc").innerText=t?Math.round(w/t*100)+"%":"0%"; let wr=document.getElementById("dashWinRate"); if(wr) wr.innerText=t?Math.round(w/t*100)+"%":"0%"; }
 setInterval(()=>{document.getElementById("clock").innerText=new Date().toLocaleString();},1000);
 renderHist();updateKPI();
 (async()=>{ await runScanner(); await scanAll(); })();
