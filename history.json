@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "time": "2026-12-16 03:57",
+    "coin": "SOLUSDT",
+    "price": 55.84,
+    "signal": "WAIT",
+    "result": "OPEN"
+  },
+  {
+    "time": "2026-12-16 03:57",
+    "coin": "XRPUSDT",
+    "price": 0.7452,
+    "signal": "WAIT",
+    "result": "OPEN"
+  },
+  {
+    "time": "2026-12-16 03:57",
+    "coin": "BTCUSDT",
+    "price": 44840.14,
+    "signal": "INFO",
+    "result": "OPEN"
+  }
+]
