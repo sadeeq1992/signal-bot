@@ -40,5 +40,26 @@
     "price": 48101.2,
     "signal": "INFO",
     "result": "OPEN"
+  },
+  {
+    "time": "2026-12-30 06:56",
+    "coin": "SOLUSDT",
+    "price": 60.1,
+    "signal": "WAIT",
+    "result": "OPEN"
+  },
+  {
+    "time": "2026-12-30 06:56",
+    "coin": "XRPUSDT",
+    "price": 0.7549,
+    "signal": "WAIT",
+    "result": "OPEN"
+  },
+  {
+    "time": "2026-12-30 06:56",
+    "coin": "BTCUSDT",
+    "price": 48699.99,
+    "signal": "INFO",
+    "result": "OPEN"
   }
 ]
