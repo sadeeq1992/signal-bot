@@ -61,5 +61,26 @@
     "price": 48699.99,
     "signal": "INFO",
     "result": "OPEN"
+  },
+  {
+    "time": "2027-01-01 02:55",
+    "coin": "SOLUSDT",
+    "price": 60.08,
+    "signal": "WAIT",
+    "result": "OPEN"
+  },
+  {
+    "time": "2027-01-01 02:55",
+    "coin": "XRPUSDT",
+    "price": 0.7411,
+    "signal": "WAIT",
+    "result": "OPEN"
+  },
+  {
+    "time": "2027-01-01 02:55",
+    "coin": "BTCUSDT",
+    "price": 49320.99,
+    "signal": "INFO",
+    "result": "OPEN"
   }
 ]
